@@ -87,8 +87,9 @@ BUY_URLS = {
     r"Monitor(Frame_Bracket_\d|BackRailBracket|StopBracket)": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x20+T+nut+M5+kit",
     r"MonitorJambBolt_\d": "https://www.amazon.com/s?k=M8x50+hex+bolt+zinc+plated+class+8.8+nut+washer",
     "MonitorVesaPlate": "https://www.amazon.com/s?k=VESA+100x100+adapter+plate+steel+monitor",
-    r"MonitorLatch(Folded|Open)(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
-    "MonitorStopBumper": "https://www.amazon.com/s?k=self+adhesive+rubber+bumper+pads+square+4mm",
+    r"MonitorLatchFolded(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
+    "MonitorMagnet_Open": "https://www.amazon.com/s?k=20mm+x+6mm+neodymium+cup+magnet+countersunk+hole",
+    "MonitorMagnetStrike_Open": "https://www.amazon.com/s?k=2020+aluminum+extrusion+drop+in+T+nut+M4+steel",
 }
 
 
@@ -185,8 +186,8 @@ EN_LABELS = [
     (r"MonitorVesaPlate", "VESA 100 plate"), (r"Monitor_24", "Monitor 24\u2033"),
     (r"MonitorBackRail", "Back rail (rest)"), (r"MonitorBackRailBracket", "Back rail bracket"),
     (r"MonitorLatchFolded", "Draw latch #1 (folded)"), (r"MonitorLatchFolded_Keeper", "Latch #1 keeper"),
-    (r"MonitorStop", "Open stop"), (r"MonitorStopBracket", "Open stop bracket"), (r"MonitorStopBumper", "Rubber stop 4 mm"),
-    (r"MonitorLatchOpen", "Draw latch #2 (open)"), (r"MonitorLatchOpen_Keeper", "Latch #2 keeper"),
+    (r"MonitorStop", "Open stop"), (r"MonitorStopBracket", "Open stop bracket"),
+    (r"MonitorMagnet_Open", "Magnet 20x6 (open)"), (r"MonitorMagnetStrike_Open", "Magnet steel strike"),
     (r"Kitchen_Fridge", "Fridge BougeRV CRX3 23 qt"), (r"Kitchen_FridgeSlide", "Fridge slide"),
     (r"Kitchen_DoorSink", "Door under sink"), (r"Kitchen_DoorUpper", "Upper cabinet door"),
     (r"Kitchen_UpperCabinet", "Upper cabinet"), (r"Kitchen_FlapBracket(\d)", "Folding bracket {1}"),

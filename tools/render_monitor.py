@@ -56,7 +56,7 @@ try:
             view.saveImage(f, 1600, 1100, "White")
 
     shoot("folded")
-    rot = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(0, 0, 1), 90.0), App.Vector(cx, cy, 0))
+    rot = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(0, 0, 1), seq[0]["revolutions"] * 360.0), App.Vector(cx, cy, 0))
     for p in parts:
         o = doc.getObject(p["name"])
         o.Placement = rot.multiply(o.Placement)

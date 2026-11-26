@@ -10,11 +10,11 @@
 (BLCCLOY B0F957JTDV) — на лицевых гранях косяка и стойки рамы, ось над стыком. Поворот +90° вокруг +Z:
   • сложено — рама вдоль борта (назад от стойки), над столешницей и ниже подвесного шкафчика, экран → в салон (−Y);
   • открыто — рама поперёк кухни, экран → вперёд (+X), на развёрнутые сиденья; в проход не выходит (вся над столешницей).
-Фиксация (Dimitri: «надёжно и удобно, по возможности готовая фурнитура для 2020»):
+Фиксация (Dimitri: «надёжно и удобно, по возможности готовая фурнитура для 2020»; 2026-11-26 — открытое положение на магнитах):
   • сложено (в дороге) — дальний конец рамы лежит на неподвижной задней рейке 2020 (вторая точка опоры) и притянут
     к ней защёлкой-лягушкой (draw latch); нижняя перекладина — на резиновой ленте по рейке;
-  • открыто — нижняя перекладина упирается в резиновый упор 4 мм на коротком упоре 2020 и притянута второй защёлкой.
-Обе защёлки — под нижней перекладиной/у её уровня, ниже монитора: до них достаёт рука (126 мм до столешницы).
+  • открыто — нижняя перекладина прилипает к магниту-чашке ⌀20×6 на коротком упоре 2020 (магнит — он же упор).
+Защёлка — у нижней перекладины, ниже монитора: до неё достаёт рука (126 мм до столешницы).
 """
 import math
 
@@ -40,7 +40,7 @@ SCREEN = (0.08, 0.09, 0.11)
 MOVING = ["MonitorFrame_HingeStile", "MonitorFrame_VesaStile", "MonitorFrame_ArmTop", "MonitorFrame_ArmBottom",
           "MonitorFrame_Bracket_1", "MonitorFrame_Bracket_2", "MonitorFrame_Bracket_3", "MonitorFrame_Bracket_4",
           "MonitorHingeLeaf_1", "MonitorHingeLeaf_2", "MonitorVesaPlate", "Monitor_24",
-          "MonitorLatchFolded", "MonitorLatchOpen_Keeper"]
+          "MonitorLatchFolded", "MonitorMagnetStrike_Open"]
 
 
 def _lbr(x0, z0, sx, sz, y0, leg=20.0, t=3.0, w=20.0):
@@ -154,18 +154,24 @@ def mount(S):
     put("MonitorLatchFolded_Keeper", "Ответная скоба защёлки №1 — на торце задней рейки (винт M5 в отверстие торца)",
         Part.makeBox(6.0, 14.0, 12.0, V(xv0 - 6.0, ys - 17.0, z0 + 4.0)), STEEL)
 
-    # ═══════ открыто: упор + резиновый упор + защёлка ═══════
+    # ═══════ открыто: упор + магнит (2026-11-26, Dimitri: вместо защёлки №2 и резинового упора — магниты) ═══════
+    # Магнит-чашка ⌀20×6 с потайным отверстием — на боку упора (винт M4 потай + Т-гайка M4). Ответная сталь — стальная
+    # Т-гайка/пластинка в лицевом пазу нижней перекладины (заподлицо с гранью). Ось петли — 4 мм перед гранями, магнит 6 мм:
+    # он и есть упор — рама останавливается чуть раньше 90° (угол считается ниже, по касанию).
     sl = M["stop_len"]
+    md, mt = M["magnet"]
     put("MonitorStop", "Упор открытого положения: V-Slot 2020 L=%.0f поперёк, от лицевой грани переднего косяка в салон "
-        "(на уровне нижней перекладины)" % sl, vslot_y(ax, yf - sl, yf, z0), PROF)
+        "(на уровне нижней перекладины, ниже монитора); на его боку — магнит" % sl, vslot_y(ax, yf - sl, yf, z0), PROF)
     put("MonitorStopBracket", "Уголок 2020: упор ↔ передний косяк (сверху упора)",
         Part.makeBox(20.0, 20.0, 3.0, V(ax, yf - 20.0, z0 + 20.0)).fuse(Part.makeBox(20.0, 3.0, 20.0, V(ax, yf - 3.0, z0 + 20.0))), PROF)
-    put("MonitorStopBumper", "Резиновый упор 4 мм на боку упора — рама открывается ровно на 90° (ось петли на 4 мм перед гранью)",
-        Part.makeBox(ko, 40.0, 14.0, V(ax - ko, yf - sl + 10.0, z0 + 3.0)), RUBBER)
-    put("MonitorLatchOpen", "Защёлка-лягушка (draw latch) №2 — под упором: притягивает открытую раму к упору",
-        Part.makeBox(18.0, 20.0, 10.0, V(ax + 1.0, ay - 50.0, z0 - 10.0)), STEEL)
-    put("MonitorLatchOpen_Keeper", "Ответная скоба защёлки №2 — под нижней перекладиной рамы (у петель)",
-        Part.makeBox(20.0, 14.0, 5.0, V(ax - 50.0, ay + 6.0, z0 - 5.0)), STEEL)
+    my_c = yf - sl + 20.0                                                  # центр магнита по Y (у дальнего конца упора)
+    put("MonitorMagnet_Open", "Магнит-чашка ⌀%.0f×%.0f (неодим, потайное отверстие) на боку упора — держит открытую раму и сам "
+        "служит упором; винт M4 потай + Т-гайка M4 в пазу упора" % (md, mt),
+        Part.makeCylinder(md / 2.0, mt, V(ax, my_c, z0 + 10.0), V(-1, 0, 0)), STEEL)
+    r_c = ay - my_c                                                        # радиус центра магнита от оси
+    put("MonitorMagnetStrike_Open", "Ответная сталь магнита: стальная Т-гайка/пластинка в лицевом пазу нижней перекладины "
+        "(заподлицо с гранью), в %.0f мм от оси петель" % r_c,
+        Part.makeBox(20.0, 1.5, 6.0, V(ax - r_c - 10.0, yf, z0 + 7.0)), STEEL)
 
     # ═══════ декоративная панель кухни — вырез вокруг стойки и всего, что на ней (панель ЗА стойками) ═══════
     wp = doc.getObject("Kitchen_WallPanel")
@@ -174,10 +180,25 @@ def mount(S):
         wp.Shape = wp.Shape.cut(env)
 
     # ═══════ открытое положение (для проверок): поворот +90° вокруг оси петель ═══════
-    def opened(sh):
+    def rot(sh, ang):
         c = sh.copy()
-        c.rotate(V(ax, ay, 0), V(0, 0, 1), 90.0)
+        c.rotate(V(ax, ay, 0), V(0, 0, 1), ang)
         return c
+
+    # угол открытия — до касания перекладины магнитом (бисекция)
+    arm_ = parts["MonitorFrame_ArmBottom"].fuse(parts["MonitorMagnetStrike_Open"])
+    mag_ = parts["MonitorMagnet_Open"]
+    lo, hi = 60.0, 95.0
+    for _ in range(30):
+        mid = (lo + hi) / 2.0
+        if rot(arm_, mid).distToShape(mag_)[0] > 1e-3:
+            lo = mid
+        else:
+            hi = mid
+    open_deg = lo
+
+    def opened(sh):
+        return rot(sh, open_deg)
 
     def dist(a, b):
         try:
@@ -188,7 +209,7 @@ def mount(S):
     obj = lambda n: doc.getObject(n).Shape if doc.getObject(n) is not None else None
     frame_n = [n for n in MOVING if n not in ("Monitor_24",)]
     fixed_n = ["MonitorJamb_Rear", "MonitorJamb_Front", "MonitorStop", "MonitorStopBracket",
-               "MonitorLatchOpen", "MonitorBackRail", "MonitorBackRailBracket", "MonitorLatchFolded_Keeper",
+               "MonitorBackRail", "MonitorBackRailBracket", "MonitorLatchFolded_Keeper",
                "MonitorHinge_1", "MonitorHinge_2", "MonitorJambBolt_1", "MonitorJambBolt_2"]
     kitchen = {n: obj(n) for n in ("Kitchen_WallPanel", "Kitchen_Countertop", "Kitchen_UpperCabinet", "Kitchen_Faucet",
                                    "Kitchen_Kettle", "Kitchen_Outlet", "Kitchen_Flap") if obj(n) is not None}
@@ -202,8 +223,8 @@ def mount(S):
             v_, n_ = min((dist(movs[n], parts[k]), "%s ↔ %s" % (n, k)) for n in MOVING for k in fixed_n
                          if not (n.startswith("MonitorHingeLeaf") and k.startswith("MonitorHinge_")))
             checks.append(("открыто: подвижное ↔ неподвижное (%s)" % n_, v_))
-            checks.append(("открыто: нижняя перекладина ↔ резиновый упор (касание — так задумано, 0)",
-                           dist(movs["MonitorFrame_ArmBottom"], parts["MonitorStopBumper"])))
+            checks.append(("открыто: нижняя перекладина ↔ магнит (касание — так задумано, 0)",
+                           dist(movs["MonitorFrame_ArmBottom"], parts["MonitorMagnet_Open"])))
     # радиус поворота: самая дальняя точка монитора от оси; кран — ближайшая точка
     r_mon = max(math.hypot(v.X - ax, v.Y - ay) for v in mon.Vertexes)
     fa = obj("Kitchen_Faucet")
@@ -218,7 +239,7 @@ def mount(S):
         mon_folded=(mon.BoundBox.XMin, mon.BoundBox.XMax, mon.BoundBox.YMin, mon.BoundBox.YMax),
         mon_open=(mo_open.XMin, mo_open.XMax, mo_open.YMin, mo_open.YMax),
         aisle=(min(opened(parts[n]).BoundBox.YMin for n in MOVING) - ct.BoundBox.YMin) if ct is not None else None,
-        r_mon=r_mon, r_faucet=r_faucet, bolt_z=[b - ft for b in bolt_z], hinge_z=list(M["hinge_z"]),
+        r_mon=r_mon, r_faucet=r_faucet, open_deg=open_deg, bolt_z=[b - ft for b in bolt_z], hinge_z=list(M["hinge_z"]),
         cabinet_gap=(obj("Kitchen_UpperCabinet").BoundBox.ZMin - (mz0 + MO["H"])) if obj("Kitchen_UpperCabinet") else None,
         counter_gap=(z0 - ct.BoundBox.ZMax) if ct is not None else None, checks=checks,
         cut=[("V-Slot 2020: косяки 2 × %.0f, стойки рамы 2 × %.0f, перекладины 2 × %.0f, задняя рейка %.0f, упор %.0f"
@@ -239,6 +260,8 @@ def report(S):
         k["frame_len"], k["z_frame"][1] - k["z_frame"][0], k["z_frame"][0], k["z_frame"][1], k["counter_gap"] or 0, k["cabinet_gap"] or 0))
     print("  Монитор %.0f × %.0f × %.0f: Z %.0f..%.0f; сложен X %.0f..%.0f, Y %.0f..%.0f; открыт X %.0f..%.0f, Y %.0f..%.0f" % (
         k["mon"][0], k["mon"][1], k["mon"][2], k["mon_z"][0], k["mon_z"][1], *k["mon_folded"], *k["mon_open"]))
+    print("  Угол открытия (до касания магнита): %.2f° — revolutions в animation/sequences/monitor.py = %.5f" % (
+        k["open_deg"], k["open_deg"] / 360.0))
     print("  Открытая рама: монитор не доходит до края столешницы (в проход не выступает) на %.0f мм" % (k["aisle"] or 0))
     print("  Радиус поворота монитора %.0f мм; кран мойки — в %.0f мм от оси (запас %.0f)" % (
         k["r_mon"], k["r_faucet"] or 0, (k["r_faucet"] or 0) - k["r_mon"]))
