@@ -28,16 +28,22 @@ STEPS = [
         'revolutions': 0.24518,
         'parts': [
             {'name': 'MonitorFrame_HingeStile', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame stile (hinge)
-            {'name': 'MonitorFrame_VesaStile', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame stile (VESA)
-            {'name': 'MonitorFrame_ArmTop', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame top rail
+            {'name': 'MonitorFrame_FarStile', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame far stile
             {'name': 'MonitorFrame_ArmBottom', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame bottom rail
+            {'name': 'MonitorFrame_ArmVesaBottom', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA rail (lower holes)
+            {'name': 'MonitorFrame_ArmVesaTop', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA rail (upper holes)
             {'name': 'MonitorFrame_Bracket_1', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #1
             {'name': 'MonitorFrame_Bracket_2', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #2
             {'name': 'MonitorFrame_Bracket_3', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #3
             {'name': 'MonitorFrame_Bracket_4', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #4
+            {'name': 'MonitorFrame_Bracket_5', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #5
+            {'name': 'MonitorFrame_Bracket_6', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Frame corner bracket #6
+            {'name': 'MonitorVesaScrew_1', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA screw M4 #1
+            {'name': 'MonitorVesaScrew_2', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA screw M4 #2
+            {'name': 'MonitorVesaScrew_3', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA screw M4 #3
+            {'name': 'MonitorVesaScrew_4', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA screw M4 #4
             {'name': 'MonitorHingeLeaf_1', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Hinge #1 moving leaf
             {'name': 'MonitorHingeLeaf_2', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Hinge #2 moving leaf
-            {'name': 'MonitorVesaPlate', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # VESA 100 plate
             {'name': 'Monitor_24', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Monitor 24″
             {'name': 'MonitorLatchFolded', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Draw latch #1 (folded)
             {'name': 'MonitorMagnetStrike_Open', 'vec': (0.0, 0.0, 1.0), 'rot_axis': (0.0, 0.0, 1.0), 'rot_center': (2973.49, 903.0667, 0.0)},  # Magnet steel strike

@@ -10,11 +10,11 @@ from matplotlib.patches import Rectangle, Polygon, Arc, Circle
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 D = json.load(open(os.path.join(R, "docs", "monitor_mount_data.json"), encoding="utf-8"))
 ax0, ay0 = D["_axis"]; ft = D["_floor"]; OD = math.radians(D.get("_open_deg", 90.0))
-MOV = ["MonitorFrame_HingeStile", "MonitorFrame_VesaStile", "MonitorFrame_ArmBottom", "MonitorVesaPlate", "Monitor_24",
+MOV = ["MonitorFrame_HingeStile", "MonitorFrame_FarStile", "MonitorFrame_ArmBottom", "Monitor_24",
        "MonitorLatchFolded", "MonitorMagnetStrike_Open", "MonitorHingeLeaf_1"]
 FIX = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorJamb_Front", "MonitorBackRail", "MonitorStop", "MonitorMagnet_Open",
        "MonitorLatchFolded_Keeper", "MonitorHinge_1"]
-COL = {"Monitor_24": "#222831", "MonitorMagnet_Open": "#c0c4c8", "GalleyPost_Front": "#8d99a6", "MonitorVesaPlate": "#555"}
+COL = {"Monitor_24": "#222831", "MonitorMagnet_Open": "#c0c4c8", "GalleyPost_Front": "#8d99a6"}
 
 
 def rect_xy(n, rot=False, **kw):
@@ -62,13 +62,19 @@ p1.grid(alpha=0.2)
 for n, fc in (("Kitchen_UpperCabinet", "#c79f6e"),):
     b = D[n]; p2.add_patch(Rectangle((b[0], b[4] - ft), b[1] - b[0], 120, fc=fc, ec="k")); p2.text(b[0] + 10, b[4] - ft + 40, "подвесной шкафчик", fontsize=8)
 p2.add_patch(Rectangle((c[0], c[4] - ft), c[1] - c[0], c[5] - c[4], fc="#8a6d4a", ec="k")); p2.text(c[0] + 10, c[4] - ft - 30, "столешница 914", fontsize=8)
-order = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorBackRail", "MonitorFrame_HingeStile", "MonitorFrame_VesaStile",
-         "MonitorFrame_ArmBottom", "MonitorFrame_ArmTop", "MonitorJamb_Front", "MonitorStop", "MonitorHinge_1", "MonitorHinge_2",
+order = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorBackRail", "MonitorFrame_HingeStile", "MonitorFrame_FarStile",
+         "MonitorFrame_ArmBottom", "MonitorFrame_ArmVesaBottom", "MonitorFrame_ArmVesaTop", "MonitorJamb_Front", "MonitorStop", "MonitorHinge_1", "MonitorHinge_2",
          "MonitorHingeLeaf_1", "MonitorHingeLeaf_2", "MonitorJambBolt_1", "MonitorJambBolt_2", "MonitorLatchFolded"]
 for n in order:
     b = D[n]
     p2.add_patch(Rectangle((b[0], b[4] - ft), b[1] - b[0], b[5] - b[4], fc=COL.get(n, "#b9c2cc"), ec="k", lw=0.7,
                            zorder=3 if "Hinge" in n or "Bolt" in n or "Latch" in n else 2))
+for k in range(1, 5):
+    b = D["MonitorVesaScrew_%d" % k]
+    p2.add_patch(Circle(((b[0] + b[1]) / 2, (b[4] + b[5]) / 2 - ft), 5, fc="#d0453a", ec="k", zorder=5))
+b = D["MonitorVesaScrew_4"]
+p2.annotate("4 винта M4 — сквозь перекладины\nв гнёзда VESA монитора (квадрат 100×100)", ((b[0] + b[1]) / 2, (b[4] + b[5]) / 2 - ft),
+            (2250, 1378), fontsize=8, color="#d0453a", arrowprops=dict(arrowstyle="->", color="#d0453a"))
 m = D["Monitor_24"]
 p2.add_patch(Rectangle((m[0], m[4] - ft), m[1] - m[0], m[5] - m[4], fc="none", ec="#222", lw=1.5, ls="--", zorder=4))
 p2.text(m[0] + 10, m[5] - ft - 30, "монитор 24″ (контур, перед рамой)", fontsize=8)
@@ -76,10 +82,11 @@ for n, t in (("MonitorHinge_1", "петля 1"), ("MonitorHinge_2", "петля 
     b = D[n]; p2.text(b[1] + 18, (b[4] + b[5]) / 2 - ft - 6, t, fontsize=8)
 b = D["MonitorLatchFolded"]; p2.annotate("защёлка №1", (b[0], b[4] - ft), (b[0] - 60, b[4] - ft - 70), fontsize=8, arrowprops=dict(arrowstyle="->"))
 b = D["MonitorStop"]; p2.annotate("упор с магнитом\n(торцом к нам)", (b[0], b[4] - ft), (b[0] - 40, b[4] - ft - 100), fontsize=8, arrowprops=dict(arrowstyle="->"))
-p2.set_xlim(2240, 3200); p2.set_ylim(700, 1650); p2.set_aspect("equal")
+p2.set_xlim(2240, 3200); p2.set_ylim(700, 1650)
+p2.text(2260, 1110, "перекладины VESA:\n100 мм по центрам", fontsize=8); p2.set_aspect("equal")
 p2.set_title("Вид из салона на водительский борт (рама сложена), Z над полом, мм", fontsize=11)
 p2.grid(alpha=0.2)
-fig.suptitle("Поворотная рама монитора 24″ на стойке у кухни — V-Slot 2020, петли BLCCLOY B0F957JTDV; открытое положение — на магните (2026-11-26)", fontsize=13)
+fig.suptitle("Поворотная рама монитора 24″ на стойке у кухни (V-Slot 2020, петли BLCCLOY B0F957JTDV)\nмонитор — 4 винта M4 прямо через перекладины VESA; открытое положение — на магните (2026-11-26)", fontsize=12)
 fig.tight_layout()
 fig.savefig(os.path.join(R, "docs", "monitor_mount_drawing.png"), dpi=110)
 print("ok")

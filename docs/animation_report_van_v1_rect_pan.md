@@ -68,11 +68,11 @@
   lower_drawer — animation/sequences/lower_drawer.py: шагов 1, деталей 7
     порядок сборки (обратный разборке): Нижний ящик — выкатить вперёд
     ▶ 1 «Нижний ящик — выкатить вперёд» — вперёд, к кабине 900 мм: свободно (7 дет.); в конце хода ближе всего: 7 мм — «Lower drawer (rolls forward)» (Drawer_Lower) ↔ «Shower Door hinge 1» (Shower_DoorHinge_1)
-  monitor — animation/sequences/monitor.py: шагов 1, деталей 14
+  monitor — animation/sequences/monitor.py: шагов 1, деталей 20
     порядок сборки (обратный разборке): Рама монитора — открыть до магнита (88°, экран вперёд)
     ▶ 1 «Рама монитора — открыть до магнита (88°, экран вперёд)» — поворот +88°:
         · «Magnet steel strike» (MonitorMagnetStrike_Open): не твёрдое тело — не проверяется
-        остальные свободно: MonitorFrame_HingeStile, MonitorFrame_VesaStile, MonitorFrame_ArmTop, MonitorFrame_ArmBottom, MonitorFrame_Bracket_1, MonitorFrame_Bracket_2, MonitorFrame_Bracket_3, MonitorFrame_Bracket_4, MonitorHingeLeaf_1, MonitorHingeLeaf_2, MonitorVesaPlate, Monitor_24, MonitorLatchFolded
+        остальные свободно: MonitorFrame_HingeStile, MonitorFrame_FarStile, MonitorFrame_ArmBottom, MonitorFrame_ArmVesaBottom, MonitorFrame_ArmVesaTop, MonitorFrame_Bracket_1, MonitorFrame_Bracket_2, MonitorFrame_Bracket_3, MonitorFrame_Bracket_4, MonitorFrame_Bracket_5, MonitorFrame_Bracket_6, MonitorVesaScrew_1, MonitorVesaScrew_2, MonitorVesaScrew_3, MonitorVesaScrew_4, MonitorHingeLeaf_1, MonitorHingeLeaf_2, Monitor_24, MonitorLatchFolded
   shower_door — animation/sequences/shower_door.py: шагов 2, деталей 2
     порядок сборки (обратный разборке): Торцевая створка — сложить внутрь на 90° → Дверь душа — открыть на 90° наружу
     ▶ 1 «Дверь душа — открыть на 90° наружу» — поворот -90°: свободно (1 дет.); в конце хода ближе всего: 9 мм — «Shower door (acrylic, hinged on rear wall)» (Shower_Door) ↔ «Cabinet passenger 4 door» (CabPass_4_Door)

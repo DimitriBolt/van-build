@@ -6,7 +6,8 @@
 стойки. Поэтому на спинку стойки — два косяка 2020 друг перед другом (болты M8 насквозь в овалы, как у реек этажерки):
 передний косяк выносит ось петель на 40 мм от спинки, чтобы сложенная рама не упиралась вверху в завал борта.
 
-Рама (V-Slot 2020): стойка у петель + стойка VESA + 2 перекладины, уголки 2020 во внутренних углах. 2 цинковые петли 2020
+Рама (V-Slot 2020): стойка у петель + дальняя стойка + нижняя перекладина (ниже монитора) + 2 перекладины VESA (100 мм по
+центрам; монитор — 4 винта M4 сзади сквозь них прямо в его гнёзда VESA, без пластины), уголки 2020 во внутренних углах. 2 цинковые петли 2020
 (BLCCLOY B0F957JTDV) — на лицевых гранях косяка и стойки рамы, ось над стыком. Поворот +90° вокруг +Z:
   • сложено — рама вдоль борта (назад от стойки), над столешницей и ниже подвесного шкафчика, экран → в салон (−Y);
   • открыто — рама поперёк кухни, экран → вперёд (+X), на развёрнутые сиденья; в проход не выходит (вся над столешницей).
@@ -37,9 +38,10 @@ RUBBER = (0.10, 0.10, 0.10)
 SCREEN = (0.08, 0.09, 0.11)
 
 # что поворачивается вместе с рамой (для анимации monitor.py и проверок)
-MOVING = ["MonitorFrame_HingeStile", "MonitorFrame_VesaStile", "MonitorFrame_ArmTop", "MonitorFrame_ArmBottom",
-          "MonitorFrame_Bracket_1", "MonitorFrame_Bracket_2", "MonitorFrame_Bracket_3", "MonitorFrame_Bracket_4",
-          "MonitorHingeLeaf_1", "MonitorHingeLeaf_2", "MonitorVesaPlate", "Monitor_24",
+MOVING = ["MonitorFrame_HingeStile", "MonitorFrame_FarStile", "MonitorFrame_ArmBottom", "MonitorFrame_ArmVesaBottom",
+          "MonitorFrame_ArmVesaTop"] + ["MonitorFrame_Bracket_%d" % i for i in range(1, 7)] + [
+          "MonitorVesaScrew_%d" % i for i in range(1, 5)] + [
+          "MonitorHingeLeaf_1", "MonitorHingeLeaf_2", "Monitor_24",
           "MonitorLatchFolded", "MonitorMagnetStrike_Open"]
 
 
@@ -117,31 +119,48 @@ def mount(S):
             Part.makeBox(19.0 - 4.5, 2.0, 30.0, V(ax - 19.0, yf - 2.0, zc - 15.0)), ZINC)
 
     # ═══════ рама (сложена — вдоль борта, назад от стойки) ═══════
-    vx = M["vesa_x"]
-    xv0 = ax - vx - 10.0                                                   # стойка VESA: X xv0..xv0+20
+    # 2026-11-26 (Dimitri): VESA — это 4 резьбовых отверстия M4 В САМОМ МОНИТОРЕ (квадрат 100×100). Поэтому без пластины VESA:
+    # две перекладины рамы стоят точно на высоте отверстий (100 мм по центрам), винты M4 проходят сквозь перекладины
+    # (сверлить ⌀4.5 поперёк профиля, по центру) прямо в монитор, головки — сзади. Нижняя перекладина — ниже монитора:
+    # на её дальнем конце защёлка (рука достаёт), у петель — упор с магнитом; дальняя стойка замыкает прямоугольник.
+    MO = M["monitor"]
+    mz0 = ft + M["z_monitor"]
+    mzc = mz0 + MO["H"] / 2.0 + M.get("vesa_dz", 0.0)                       # центр VESA по высоте (по умолчанию — центр экрана)
+    vx = M["vesa_x"]                                                       # центр VESA — от оси петель вдоль рамы
+    xv0 = ax - M["frame_len"]                                              # дальняя стойка: X xv0..xv0+20
     xh0 = ax - 20.0                                                        # стойка у петель: X xh0..ax
+    zr = [mzc - 50.0, mzc + 50.0]                                          # центры перекладин VESA
     put("MonitorFrame_HingeStile", "Стойка рамы у петель: V-Slot 2020 L=%.0f" % (z1 - z0), vslot_2020(xh0, yf, z0, z1), PROF)
-    put("MonitorFrame_VesaStile", "Стойка рамы под VESA (дальний конец): V-Slot 2020 L=%.0f; на ней пластина VESA 100" % (z1 - z0),
-        vslot_2020(xv0, yf, z0, z1), PROF)
-    put("MonitorFrame_ArmBottom", "Нижняя перекладина рамы: V-Slot 2020 L=%.0f; сложенная — лежит на задней рейке (резиновая лента)"
-        % (xh0 - (xv0 + 20.0)), vslot_x(xv0 + 20.0, xh0, yf, z0), PROF)
-    put("MonitorFrame_ArmTop", "Верхняя перекладина рамы: V-Slot 2020 L=%.0f" % (xh0 - (xv0 + 20.0)),
-        vslot_x(xv0 + 20.0, xh0, yf, z1 - 20.0), PROF)
-    for i, (xc, zc, sx, sz) in enumerate(((xv0 + 20.0, z0 + 20.0, 1, 1), (xv0 + 20.0, z1 - 20.0, 1, -1),
-                                          (xh0, z0 + 20.0, -1, 1), (xh0, z1 - 20.0, -1, -1)), 1):
+    put("MonitorFrame_FarStile", "Дальняя стойка рамы: V-Slot 2020 L=%.0f (за отверстиями VESA); снизу на ней защёлка №1"
+        % (zr[1] + 10.0 - z0), vslot_2020(xv0, yf, z0, zr[1] + 10.0), PROF)
+    la = xh0 - (xv0 + 20.0)
+    put("MonitorFrame_ArmBottom", "Нижняя перекладина рамы (ниже монитора): V-Slot 2020 L=%.0f; сложенная — лежит на задней рейке "
+        "(резиновая лента), у петель — касается магнита упора" % la, vslot_x(xv0 + 20.0, xh0, yf, z0), PROF)
+    xs = [ax - vx - 50.0, ax - vx + 50.0]                                  # отверстия VESA по X
+    holes = Part.makeCompound([Part.makeCylinder(2.25, 30.0, V(x_, yf - 5.0, z_), V(0, 1, 0)) for x_ in xs for z_ in zr])
+    for nm, zc_, t_ in (("MonitorFrame_ArmVesaBottom", zr[0], "нижние"), ("MonitorFrame_ArmVesaTop", zr[1], "верхние")):
+        put(nm, "Перекладина VESA (%s отверстия монитора): V-Slot 2020 L=%.0f, Z центра %.1f над полом; 2 отверстия ⌀4.5 поперёк "
+            "профиля через 100 мм (в %.0f и %.0f мм от оси петель), винты M4 сзади прямо в монитор" % (t_, la, zc_ - ft, vx - 50, vx + 50),
+            vslot_x(xv0 + 20.0, xh0, yf, zc_ - 10.0).cut(holes), PROF)
+    br = []
+    for zc_ in (z0 + 20.0,):
+        br += [(xv0 + 20.0, zc_, 1, 1), (xh0, zc_, -1, 1)]
+    for zc_ in zr:                                                         # под перекладинами VESA — уголки снизу
+        br += [(xv0 + 20.0, zc_ - 10.0, 1, -1), (xh0, zc_ - 10.0, -1, -1)]
+    for i, (xc, zc, sx, sz) in enumerate(br, 1):
         put("MonitorFrame_Bracket_%d" % i, "Уголок 2020 (20×20) во внутреннем углу рамы №%d, винты M5 + Т-гайки" % i,
             _lbr(xc, zc, sx, sz, yf), PROF)
 
-    # ═══════ пластина VESA + монитор ═══════
-    MO = M["monitor"]
-    mz0 = ft + M["z_monitor"]
-    mzc = mz0 + MO["H"] / 2.0
-    pw_, ph_, pth = M["vesa_plate"]
-    xc_v = xv0 + 10.0
-    put("MonitorVesaPlate", "Пластина VESA 100×100 (сталь, %.0f×%.0f мм): 2 винта M5 в Т-гайки стойки VESA; монитор — 4 винта M4 "
-        "(головки сзади, по бокам стойки)" % (pw_, ph_), Part.makeBox(pw_, pth, ph_, V(xc_v - pw_ / 2.0, yf - pth, mzc - ph_ / 2.0)), STEEL)
-    mon = Part.makeBox(MO["W"], MO["T"], MO["H"], V(xc_v - MO["W"] / 2.0, yf - pth - MO["T"], mz0))
-    put("Monitor_24", MO["title"] + "; сложено — экран в салон (к сдвижной двери), открыто — вперёд (к лобовому)", mon, SCREEN)
+    # ═══════ монитор — винтами M4 прямо в перекладины ═══════
+    xc_v = ax - vx
+    mon = Part.makeBox(MO["W"], MO["T"], MO["H"], V(xc_v - MO["W"] / 2.0, yf - MO["T"], mz0))
+    put("Monitor_24", MO["title"] + "; задней стенкой прямо на перекладинах VESA; сложено — экран в салон (к сдвижной двери), "
+        "открыто — вперёд (к лобовому)", mon, SCREEN)
+    for k, (x_, z_) in enumerate([(x_, z_) for z_ in zr for x_ in xs], 1):
+        put("MonitorVesaScrew_%d" % k, "Винт M4×30 (VESA) №%d: сзади сквозь перекладину в резьбу монитора; если гнёзда VESA в "
+            "углублении корпуса — проставки и винт длиннее (вкручивать ≥ 8 мм)" % k,
+            Part.makeCylinder(2.0, 30.0, V(x_, yf + 20.0, z_), V(0, -1, 0)).fuse(
+                Part.makeCylinder(3.5, 3.0, V(x_, yf + 20.0, z_), V(0, 1, 0))), STEEL)
 
     # ═══════ сложено: задняя рейка + защёлка ═══════
     put("MonitorBackRail", "Задняя рейка: V-Slot 2020 L=%.0f вдоль борта на уровне нижней перекладины, от заднего косяка назад; "
@@ -242,9 +261,9 @@ def mount(S):
         r_mon=r_mon, r_faucet=r_faucet, open_deg=open_deg, bolt_z=[b - ft for b in bolt_z], hinge_z=list(M["hinge_z"]),
         cabinet_gap=(obj("Kitchen_UpperCabinet").BoundBox.ZMin - (mz0 + MO["H"])) if obj("Kitchen_UpperCabinet") else None,
         counter_gap=(z0 - ct.BoundBox.ZMax) if ct is not None else None, checks=checks,
-        cut=[("V-Slot 2020: косяки 2 × %.0f, стойки рамы 2 × %.0f, перекладины 2 × %.0f, задняя рейка %.0f, упор %.0f"
-              % (z1 - z0, z1 - z0, xh0 - xv0 - 20.0, ax - xv0, sl),
-              4 * (z1 - z0) + 2 * (xh0 - xv0 - 20.0) + (ax - xv0) + sl)])
+        cut=[("V-Slot 2020: косяки 2 × %.0f, стойка у петель %.0f, дальняя стойка %.0f, перекладины 3 × %.0f, задняя рейка %.0f, "
+              "упор %.0f" % (z1 - z0, z1 - z0, zr[1] + 10.0 - z0, la, ax - xv0, sl),
+              3 * (z1 - z0) + (zr[1] + 10.0 - z0) + 3 * la + (ax - xv0) + sl)])
     S.put(locals(), "monitor_summary")
 
 
@@ -267,7 +286,7 @@ def report(S):
         k["r_mon"], k["r_faucet"] or 0, (k["r_faucet"] or 0) - k["r_mon"]))
     print("  Болты косяков M8: Z %s; петли: Z %s" % (", ".join("%.0f" % z for z in k["bolt_z"]), ", ".join("%.0f" % z for z in k["hinge_z"])))
     for t, L in k["cut"]:
-        print("  Раскрой: %s — всего %.0f мм (одна палка 2440)" % (t, L))
+        print("  Раскрой: %s — всего %.0f мм (палки 2440: %d)" % (t, L, -(-L // 2420)))
     bad = [(n, v) for n, v in k["checks"] if v < 0.5 and "так задумано" not in n]
     print("  Зазоры (мм): " + "; ".join("%s %.1f" % (n, v) for n, v in k["checks"]))
     print("  ⚠ пересечения: " + ("; ".join("%s %.1f" % (n, v) for n, v in bad) if bad else "нет"))

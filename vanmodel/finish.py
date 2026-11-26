@@ -83,10 +83,10 @@ BUY_URLS = {
     "Shower_PanRect": "https://a.co/d/09SdfkLC",      # поддон RecPro RP-SP-3624 36×24×5″, Right Drain (Amazon B089DJX71P)
     # рама монитора (2026-11-26)
     r"MonitorHinge(Leaf)?_\d": "https://www.amazon.com/dp/B0F957JTDV",   # BLCCLOY 8 петель 2020 (цинк) + 4 ручки (ручки не ставим)
-    r"Monitor(Jamb_(Rear|Front)|Frame_(HingeStile|VesaStile|ArmTop|ArmBottom)|BackRail|Stop)": "https://www.amazon.com/dp/B0F83QJV1M",
+    r"Monitor(Jamb_(Rear|Front)|Frame_(HingeStile|FarStile|ArmBottom|ArmVesaTop|ArmVesaBottom)|BackRail|Stop)": "https://www.amazon.com/dp/B0F83QJV1M",
     r"Monitor(Frame_Bracket_\d|BackRailBracket|StopBracket)": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x20+T+nut+M5+kit",
     r"MonitorJambBolt_\d": "https://www.amazon.com/s?k=M8x50+hex+bolt+zinc+plated+class+8.8+nut+washer",
-    "MonitorVesaPlate": "https://www.amazon.com/s?k=VESA+100x100+adapter+plate+steel+monitor",
+    r"MonitorVesaScrew_\d": "https://www.amazon.com/s?k=M4x30+button+head+screw+stainless+monitor+VESA",
     r"MonitorLatchFolded(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
     "MonitorMagnet_Open": "https://www.amazon.com/s?k=20mm+x+6mm+neodymium+cup+magnet+countersunk+hole",
     "MonitorMagnetStrike_Open": "https://www.amazon.com/s?k=2020+aluminum+extrusion+drop+in+T+nut+M4+steel",
@@ -181,9 +181,10 @@ EN_LABELS = [
     (r"GalleyPostPlate_Front", "Galley post plate"), (r"MonitorJamb_(Rear|Front)", "Monitor jamb {1}"),
     (r"MonitorJambBolt_(\d)", "Jamb bolt M8 #{1}"), (r"MonitorHinge_(\d)", "Hinge 2020 #{1}"),
     (r"MonitorHingeLeaf_(\d)", "Hinge #{1} moving leaf"), (r"MonitorFrame_HingeStile", "Frame stile (hinge)"),
-    (r"MonitorFrame_VesaStile", "Frame stile (VESA)"), (r"MonitorFrame_ArmTop", "Frame top rail"),
+    (r"MonitorFrame_FarStile", "Frame far stile"), (r"MonitorFrame_ArmVesaTop", "VESA rail (upper holes)"),
+    (r"MonitorFrame_ArmVesaBottom", "VESA rail (lower holes)"), (r"MonitorVesaScrew_(\d)", "VESA screw M4 #{1}"),
     (r"MonitorFrame_ArmBottom", "Frame bottom rail"), (r"MonitorFrame_Bracket_(\d)", "Frame corner bracket #{1}"),
-    (r"MonitorVesaPlate", "VESA 100 plate"), (r"Monitor_24", "Monitor 24\u2033"),
+    (r"Monitor_24", "Monitor 24\u2033"),
     (r"MonitorBackRail", "Back rail (rest)"), (r"MonitorBackRailBracket", "Back rail bracket"),
     (r"MonitorLatchFolded", "Draw latch #1 (folded)"), (r"MonitorLatchFolded_Keeper", "Latch #1 keeper"),
     (r"MonitorStop", "Open stop"), (r"MonitorStopBracket", "Open stop bracket"),
