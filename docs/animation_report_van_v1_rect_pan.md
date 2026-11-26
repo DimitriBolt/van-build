@@ -68,9 +68,10 @@
   lower_drawer — animation/sequences/lower_drawer.py: шагов 1, деталей 7
     порядок сборки (обратный разборке): Нижний ящик — выкатить вперёд
     ▶ 1 «Нижний ящик — выкатить вперёд» — вперёд, к кабине 900 мм: свободно (7 дет.); в конце хода ближе всего: 7 мм — «Lower drawer (rolls forward)» (Drawer_Lower) ↔ «Shower Door hinge 1» (Shower_DoorHinge_1)
-  monitor — animation/sequences/monitor.py: шагов 1, деталей 20
-    порядок сборки (обратный разборке): Рама монитора — открыть до магнита (88°, экран вперёд)
-    ▶ 1 «Рама монитора — открыть до магнита (88°, экран вперёд)» — поворот +88°:
+  monitor — animation/sequences/monitor.py: шагов 2, деталей 23
+    порядок сборки (обратный разборке): Рама монитора — открыть до магнита (88°, экран вперёд) → Откидная столешница — поднять на 90° (вровень со столешницей)
+    ▶ 1 «Откидная столешница — поднять на 90° (вровень со столешницей)» — поворот -90°: свободно (3 дет.)
+    ▶ 2 «Рама монитора — открыть до магнита (88°, экран вперёд)» — поворот +88°:
         · «Magnet steel strike» (MonitorMagnetStrike_Open): не твёрдое тело — не проверяется
         остальные свободно: MonitorFrame_HingeStile, MonitorFrame_FarStile, MonitorFrame_ArmBottom, MonitorFrame_ArmVesaBottom, MonitorFrame_ArmVesaTop, MonitorFrame_Bracket_1, MonitorFrame_Bracket_2, MonitorFrame_Bracket_3, MonitorFrame_Bracket_4, MonitorFrame_Bracket_5, MonitorFrame_Bracket_6, MonitorVesaScrew_1, MonitorVesaScrew_2, MonitorVesaScrew_3, MonitorVesaScrew_4, MonitorHingeLeaf_1, MonitorHingeLeaf_2, Monitor_24, MonitorLatchFolded
   shower_door — animation/sequences/shower_door.py: шагов 2, деталей 2
@@ -89,5 +90,5 @@
         · «SUP bag picture (top)» (Drawer_Upper_BagPicture): не твёрдое тело — не проверяется
         остальные свободно: Drawer_Upper, Drawer_Upper_Tailgate, Drawer_Upper_TailgateHinge, Drawer_Upper_Bag
     ▶ 2 «Откидной борт — откинуть назад на 90°» — поворот -90°: свободно (1 дет.)
-  Итого: шагов 36 — свободно 22, ⚠ упирается 1, ⓘ выходит за кузов 11, прочее 2
+  Итого: шагов 37 — свободно 23, ⚠ упирается 1, ⓘ выходит за кузов 11, прочее 2
 ```
