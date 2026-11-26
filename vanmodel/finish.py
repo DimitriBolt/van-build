@@ -83,9 +83,9 @@ BUY_URLS = {
     "Shower_PanRect": "https://a.co/d/09SdfkLC",      # поддон RecPro RP-SP-3624 36×24×5″, Right Drain (Amazon B089DJX71P)
     # рама монитора (2026-11-26)
     r"MonitorHinge(Leaf)?_\d": "https://www.amazon.com/dp/B0F957JTDV",   # BLCCLOY 8 петель 2020 (цинк) + 4 ручки (ручки не ставим)
-    r"Monitor(Jamb_(Rear|Front)|Frame_(HingeStile|FarStile|ArmBottom|ArmVesaTop|ArmVesaBottom)|BackRail|Stop)": "https://www.amazon.com/dp/B0F83QJV1M",
-    r"Monitor(Frame_Bracket_\d|BackRailBracket|StopBracket)": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x20+T+nut+M5+kit",
-    r"MonitorJambBolt_\d": "https://www.amazon.com/s?k=M8x50+hex+bolt+zinc+plated+class+8.8+nut+washer",
+    r"Monitor(Jamb_(Rear|Front)|Frame_(HingeStile|FarStile|ArmBottom|ArmVesaTop|ArmVesaBottom)|Stop)|GalleyPost_Rear": "https://www.amazon.com/dp/B0F83QJV1M",
+    r"Monitor(Frame_Bracket_\d|StopBracket)|GalleyPostFoot_Rear_\d": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x20+T+nut+M5+kit",
+    r"MonitorJambBolt_\d|GalleyPostBolt_Rear": "https://www.amazon.com/s?k=M8x50+hex+bolt+zinc+plated+class+8.8+nut+washer",
     r"MonitorVesaScrew_\d": "https://www.amazon.com/s?k=M4x30+button+head+screw+stainless+monitor+VESA",
     r"MonitorLatchFolded(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
     "MonitorMagnet_Open": "https://www.amazon.com/s?k=20mm+x+6mm+neodymium+cup+magnet+countersunk+hole",
@@ -185,7 +185,8 @@ EN_LABELS = [
     (r"MonitorFrame_ArmVesaBottom", "VESA rail (lower holes)"), (r"MonitorVesaScrew_(\d)", "VESA screw M4 #{1}"),
     (r"MonitorFrame_ArmBottom", "Frame bottom rail"), (r"MonitorFrame_Bracket_(\d)", "Frame corner bracket #{1}"),
     (r"Monitor_24", "Monitor 24\u2033"),
-    (r"MonitorBackRail", "Back rail (rest)"), (r"MonitorBackRailBracket", "Back rail bracket"),
+    (r"GalleyPost_Rear", "Galley post (rear, 2020)"), (r"GalleyPostBolt_Rear", "Galley post rear body bolt M8"),
+    (r"GalleyPostFoot_Rear_(\d)", "Galley post rear floor bracket #{1}"),
     (r"MonitorLatchFolded", "Draw latch #1 (folded)"), (r"MonitorLatchFolded_Keeper", "Latch #1 keeper"),
     (r"MonitorStop", "Open stop"), (r"MonitorStopBracket", "Open stop bracket"),
     (r"MonitorMagnet_Open", "Magnet 20x6 (open)"), (r"MonitorMagnetStrike_Open", "Magnet steel strike"),

@@ -162,16 +162,37 @@ def mount(S):
             Part.makeCylinder(2.0, 30.0, V(x_, yf + 20.0, z_), V(0, -1, 0)).fuse(
                 Part.makeCylinder(3.5, 3.0, V(x_, yf + 20.0, z_), V(0, 1, 0))), STEEL)
 
-    # ═══════ сложено: задняя рейка + защёлка ═══════
-    put("MonitorBackRail", "Задняя рейка: V-Slot 2020 L=%.0f вдоль борта на уровне нижней перекладины, от заднего косяка назад; "
-        "сложенная рама лежит на ней (резиновая лента 1–2 мм) — вторая точка опоры в дороге" % (ax - xv0),
-        vslot_x(xv0, ax, ys - 20.0, z0), PROF)
-    put("MonitorBackRailBracket", "Уголок 2020: задняя рейка ↔ задний косяк (сверху рейки)", _lbr(ax, z0 + 20.0, -1, 1, ys - 20.0), PROF)
-    put("MonitorLatchFolded", "Защёлка-лягушка (draw latch) №1 — на торце стойки VESA (снизу, под монитором): притягивает "
-        "сложенную раму к задней рейке; закрывать перед поездкой",
+    # ═══════ сложено: вторая стойка у кухни (задняя) + защёлка ═══════
+    # 2026-11-26 (Dimitri): вместо консольной задней рейки — вторая стойка, прикрученная к кузову, как Bed post body bolt
+    # passenger rear (новая резьба/гайка изнутри горизонтальной балки кузова). Из V-Slot 2020 (strut больше не покупаем);
+    # лицевая грань — в плоскости тыльной грани сложенной рамы: дальняя стойка рамы ложится на неё по всей высоте
+    # (резиновая лента 1–2 мм), защёлка №1 притягивает их снизу. Потом станет частью каркаса кухни (кухня — из 2020).
+    zb_ = ft + BED["body_bolt_h"]
+    y_body = y_out + ANCHORS["bed_posts"]["wall_gap"]["pY"] / 2.0         # ребро кузова — как у болтов стоек кровати
+    rp = vslot_2020(xv0, ys - 20.0, ft, z1)
+    rp_drill = Part.makeCylinder(4.25, 30.0, V(xv0 + 10.0, ys - 25.0, zb_), V(0, 1, 0))
+    put("GalleyPost_Rear", "Вторая стойка у кухни (задняя): V-Slot 2020 L=%.0f, от пола до верха рамы монитора, X %.0f..%.0f; "
+        "на неё ложится сложенная рама (резиновая лента), защёлка №1; позже — часть каркаса кухни из 2020" % (z1 - ft, xv0, xv0 + 20.0),
+        rp.cut(rp_drill), PROF)
+    put("GalleyPostBolt_Rear", "Крепление второй стойки к кузову: болт M8 сквозь стойку (сверлить ⌀8.5 поперёк профиля) + "
+        "дистанционная втулка до балки кузова; новая резьба M8 или гайка изнутри горизонтальной балки — как Bed post body bolt "
+        "passenger rear; Z=%.0f над полом (~30″)" % BED["body_bolt_h"],
+        Part.makeCylinder(4.0, y_body - (ys - 25.0), V(xv0 + 10.0, ys - 25.0, zb_), V(0, 1, 0)).fuse(
+            Part.makeCylinder(6.5, 5.0, V(xv0 + 10.0, ys - 25.0, zb_), V(0, 1, 0))).fuse(
+            Part.makeCylinder(7.0, y_body - ys, V(xv0 + 10.0, ys, zb_), V(0, 1, 0))), COL_BOLT)
+    for i, sx in enumerate((-1, 1), 1):
+        put("GalleyPostFoot_Rear_%d" % i, "Уголок 2020 внизу второй стойки №%d — шурупами в фанеру пола" % i,
+            _lbr(xv0 + (0.0 if sx < 0 else 20.0), ft, sx, 1, ys - 20.0), PROF)
+    put("MonitorLatchFolded", "Защёлка-лягушка (draw latch) №1 — на торце дальней стойки рамы (снизу, под монитором): "
+        "притягивает сложенную раму ко второй стойке; закрывать перед поездкой",
         Part.makeBox(8.0, 22.0, 16.0, V(xv0 - 8.0, yf, z0 + 2.0)), STEEL)
-    put("MonitorLatchFolded_Keeper", "Ответная скоба защёлки №1 — на торце задней рейки (винт M5 в отверстие торца)",
+    put("MonitorLatchFolded_Keeper", "Ответная скоба защёлки №1 — на боку второй стойки (винт M5 + Т-гайка)",
         Part.makeBox(6.0, 14.0, 12.0, V(xv0 - 6.0, ys - 17.0, z0 + 4.0)), STEEL)
+    rp_env = Part.makeBox(22.0, 22.0 + 30.0, z1 - ft, V(xv0 - 1.0, ys - 21.0, ft))
+    for kn in ("Kitchen_Carcass", "Kitchen_WallPanel"):                    # каркас кухни будет из 2020 — стойка войдёт в него
+        ko_ = doc.getObject(kn)
+        if ko_ is not None and ko_.Shape.common(rp_env).Volume > 1e-3:
+            ko_.Shape = ko_.Shape.cut(rp_env)
 
     # ═══════ открыто: упор + магнит (2026-11-26, Dimitri: вместо защёлки №2 и резинового упора — магниты) ═══════
     # Магнит-чашка ⌀20×6 с потайным отверстием — на боку упора (винт M4 потай + Т-гайка M4). Ответная сталь — стальная
@@ -228,7 +249,7 @@ def mount(S):
     obj = lambda n: doc.getObject(n).Shape if doc.getObject(n) is not None else None
     frame_n = [n for n in MOVING if n not in ("Monitor_24",)]
     fixed_n = ["MonitorJamb_Rear", "MonitorJamb_Front", "MonitorStop", "MonitorStopBracket",
-               "MonitorBackRail", "MonitorBackRailBracket", "MonitorLatchFolded_Keeper",
+               "GalleyPost_Rear", "GalleyPostBolt_Rear", "MonitorLatchFolded_Keeper",
                "MonitorHinge_1", "MonitorHinge_2", "MonitorJambBolt_1", "MonitorJambBolt_2"]
     kitchen = {n: obj(n) for n in ("Kitchen_WallPanel", "Kitchen_Countertop", "Kitchen_UpperCabinet", "Kitchen_Faucet",
                                    "Kitchen_Kettle", "Kitchen_Outlet", "Kitchen_Flap") if obj(n) is not None}
@@ -261,9 +282,9 @@ def mount(S):
         r_mon=r_mon, r_faucet=r_faucet, open_deg=open_deg, bolt_z=[b - ft for b in bolt_z], hinge_z=list(M["hinge_z"]),
         cabinet_gap=(obj("Kitchen_UpperCabinet").BoundBox.ZMin - (mz0 + MO["H"])) if obj("Kitchen_UpperCabinet") else None,
         counter_gap=(z0 - ct.BoundBox.ZMax) if ct is not None else None, checks=checks,
-        cut=[("V-Slot 2020: косяки 2 × %.0f, стойка у петель %.0f, дальняя стойка %.0f, перекладины 3 × %.0f, задняя рейка %.0f, "
-              "упор %.0f" % (z1 - z0, z1 - z0, zr[1] + 10.0 - z0, la, ax - xv0, sl),
-              3 * (z1 - z0) + (zr[1] + 10.0 - z0) + 3 * la + (ax - xv0) + sl)])
+        cut=[("V-Slot 2020: косяки 2 × %.0f, стойка у петель %.0f, дальняя стойка %.0f, перекладины 3 × %.0f, вторая стойка %.0f, "
+              "упор %.0f" % (z1 - z0, z1 - z0, zr[1] + 10.0 - z0, la, z1 - ft, sl),
+              3 * (z1 - z0) + (zr[1] + 10.0 - z0) + 3 * la + (z1 - ft) + sl)])
     S.put(locals(), "monitor_summary")
 
 

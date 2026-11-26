@@ -12,7 +12,7 @@ D = json.load(open(os.path.join(R, "docs", "monitor_mount_data.json"), encoding=
 ax0, ay0 = D["_axis"]; ft = D["_floor"]; OD = math.radians(D.get("_open_deg", 90.0))
 MOV = ["MonitorFrame_HingeStile", "MonitorFrame_FarStile", "MonitorFrame_ArmBottom", "Monitor_24",
        "MonitorLatchFolded", "MonitorMagnetStrike_Open", "MonitorHingeLeaf_1"]
-FIX = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorJamb_Front", "MonitorBackRail", "MonitorStop", "MonitorMagnet_Open",
+FIX = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorJamb_Front", "GalleyPost_Rear", "MonitorStop", "MonitorMagnet_Open",
        "MonitorLatchFolded_Keeper", "MonitorHinge_1"]
 COL = {"Monitor_24": "#222831", "MonitorMagnet_Open": "#c0c4c8", "GalleyPost_Front": "#8d99a6"}
 
@@ -51,7 +51,7 @@ p1.text(3030, 520, "ОТКРЫТО (88°)\nэкран → вперёд (+X)", fo
 p1.text(2420, 380, "R %.0f — монитор\nкран: %.0f от оси" % (rm, math.hypot((f[0] + f[1]) / 2 - ax0, f[3] - 12 - ay0) - 12),
         fontsize=8, color="#d0453a")
 p1.text(3010, 990, "стойка у кухни\n(strut, уже стоит)", fontsize=8)
-p1.text(2680, 950, "задняя рейка + защёлка №1", fontsize=8)
+p1.text(2680, 950, "вторая стойка 2020 + защёлка №1", fontsize=8)
 p1.text(3000, 815, "упор 2020 +\nмагнит ⌀20×6", fontsize=8)
 p1.axvline(3150, color="#8a6d4a", lw=0.8); p1.text(3155, 340, "торец кухни\n(сиденья → 3190)", fontsize=8, color="#8a6d4a")
 p1.text(2260, 300, "край столешницы (проход ↓)", fontsize=8, color="#8a6d4a")
@@ -62,7 +62,7 @@ p1.grid(alpha=0.2)
 for n, fc in (("Kitchen_UpperCabinet", "#c79f6e"),):
     b = D[n]; p2.add_patch(Rectangle((b[0], b[4] - ft), b[1] - b[0], 120, fc=fc, ec="k")); p2.text(b[0] + 10, b[4] - ft + 40, "подвесной шкафчик", fontsize=8)
 p2.add_patch(Rectangle((c[0], c[4] - ft), c[1] - c[0], c[5] - c[4], fc="#8a6d4a", ec="k")); p2.text(c[0] + 10, c[4] - ft - 30, "столешница 914", fontsize=8)
-order = ["GalleyPost_Front", "MonitorJamb_Rear", "MonitorBackRail", "MonitorFrame_HingeStile", "MonitorFrame_FarStile",
+order = ["GalleyPost_Front", "MonitorJamb_Rear", "GalleyPost_Rear", "MonitorFrame_HingeStile", "MonitorFrame_FarStile",
          "MonitorFrame_ArmBottom", "MonitorFrame_ArmVesaBottom", "MonitorFrame_ArmVesaTop", "MonitorJamb_Front", "MonitorStop", "MonitorHinge_1", "MonitorHinge_2",
          "MonitorHingeLeaf_1", "MonitorHingeLeaf_2", "MonitorJambBolt_1", "MonitorJambBolt_2", "MonitorLatchFolded"]
 for n in order:
@@ -83,10 +83,10 @@ for n, t in (("MonitorHinge_1", "петля 1"), ("MonitorHinge_2", "петля 
 b = D["MonitorLatchFolded"]; p2.annotate("защёлка №1", (b[0], b[4] - ft), (b[0] - 60, b[4] - ft - 70), fontsize=8, arrowprops=dict(arrowstyle="->"))
 b = D["MonitorStop"]; p2.annotate("упор с магнитом\n(торцом к нам)", (b[0], b[4] - ft), (b[0] - 40, b[4] - ft - 100), fontsize=8, arrowprops=dict(arrowstyle="->"))
 p2.set_xlim(2240, 3200); p2.set_ylim(700, 1650)
-p2.text(2260, 1110, "перекладины VESA:\n100 мм по центрам", fontsize=8); p2.set_aspect("equal")
+p2.text(2260, 1110, "перекладины VESA:\n100 мм по центрам\n\nвторая стойка 2020 —\nза дальней стойкой рамы", fontsize=8); p2.set_aspect("equal")
 p2.set_title("Вид из салона на водительский борт (рама сложена), Z над полом, мм", fontsize=11)
 p2.grid(alpha=0.2)
-fig.suptitle("Поворотная рама монитора 24″ на стойке у кухни (V-Slot 2020, петли BLCCLOY B0F957JTDV)\nмонитор — 4 винта M4 прямо через перекладины VESA; открытое положение — на магните (2026-11-26)", fontsize=12)
+fig.suptitle("Поворотная рама монитора 24″ на двух стойках у кухни (V-Slot 2020, петли BLCCLOY B0F957JTDV)\nмонитор — 4 винта M4 прямо через перекладины VESA; открытое положение — на магните (2026-11-26)", fontsize=12)
 fig.tight_layout()
 fig.savefig(os.path.join(R, "docs", "monitor_mount_drawing.png"), dpi=110)
 print("ok")
