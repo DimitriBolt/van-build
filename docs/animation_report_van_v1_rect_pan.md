@@ -68,6 +68,9 @@
   lower_drawer — animation/sequences/lower_drawer.py: шагов 1, деталей 7
     порядок сборки (обратный разборке): Нижний ящик — выкатить вперёд
     ▶ 1 «Нижний ящик — выкатить вперёд» — вперёд, к кабине 900 мм: свободно (7 дет.); в конце хода ближе всего: 7 мм — «Lower drawer (rolls forward)» (Drawer_Lower) ↔ «Shower Door hinge 1» (Shower_DoorHinge_1)
+  monitor — animation/sequences/monitor.py: шагов 1, деталей 14
+    порядок сборки (обратный разборке): Рама монитора — открыть на 90° (экран вперёд)
+    ▶ 1 «Рама монитора — открыть на 90° (экран вперёд)» — поворот +90°: свободно (14 дет.); в конце хода ближе всего: 0 мм — «Frame bottom rail» (MonitorFrame_ArmBottom) ↔ «Rubber stop 4 mm» (MonitorStopBumper)
   shower_door — animation/sequences/shower_door.py: шагов 2, деталей 2
     порядок сборки (обратный разборке): Торцевая створка — сложить внутрь на 90° → Дверь душа — открыть на 90° наружу
     ▶ 1 «Дверь душа — открыть на 90° наружу» — поворот -90°: свободно (1 дет.); в конце хода ближе всего: 9 мм — «Shower door (acrylic, hinged on rear wall)» (Shower_Door) ↔ «Cabinet passenger 4 door» (CabPass_4_Door)
@@ -84,5 +87,5 @@
         · «SUP bag picture (top)» (Drawer_Upper_BagPicture): не твёрдое тело — не проверяется
         остальные свободно: Drawer_Upper, Drawer_Upper_Tailgate, Drawer_Upper_TailgateHinge, Drawer_Upper_Bag
     ▶ 2 «Откидной борт — откинуть назад на 90°» — поворот -90°: свободно (1 дет.)
-  Итого: шагов 35 — свободно 22, ⚠ упирается 1, ⓘ выходит за кузов 11, прочее 1
+  Итого: шагов 36 — свободно 23, ⚠ упирается 1, ⓘ выходит за кузов 11, прочее 1
 ```

@@ -81,6 +81,14 @@ BUY_URLS = {
     r"BankRailBolt_\w+": "https://www.amazon.com/s?k=M8x60+hex+bolt+nut+washer+set+stainless",
     r"Drawer_Leg_\w+": "https://www.amazon.com/dp/B0F83QJV1M",      # SeekLiny 10Pcs V Slot 2020 Aluminum Extrusion 2440mm (ASIN B0F83QJV1M), $149.99
     "Shower_PanRect": "https://a.co/d/09SdfkLC",      # поддон RecPro RP-SP-3624 36×24×5″, Right Drain (Amazon B089DJX71P)
+    # рама монитора (2026-11-26)
+    r"MonitorHinge(Leaf)?_\d": "https://www.amazon.com/dp/B0F957JTDV",   # BLCCLOY 8 петель 2020 (цинк) + 4 ручки (ручки не ставим)
+    r"Monitor(Jamb_(Rear|Front)|Frame_(HingeStile|VesaStile|ArmTop|ArmBottom)|BackRail|Stop)": "https://www.amazon.com/dp/B0F83QJV1M",
+    r"Monitor(Frame_Bracket_\d|BackRailBracket|StopBracket)": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x20+T+nut+M5+kit",
+    r"MonitorJambBolt_\d": "https://www.amazon.com/s?k=M8x50+hex+bolt+zinc+plated+class+8.8+nut+washer",
+    "MonitorVesaPlate": "https://www.amazon.com/s?k=VESA+100x100+adapter+plate+steel+monitor",
+    r"MonitorLatch(Folded|Open)(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
+    "MonitorStopBumper": "https://www.amazon.com/s?k=self+adhesive+rubber+bumper+pads+square+4mm",
 }
 
 
@@ -167,6 +175,18 @@ EN_LABELS = [
     (r"Kitchen", "Kitchen"), (r"Kitchen_Carcass", "Kitchen carcass"), (r"Kitchen_Plinth", "Kitchen plinth"),
     (r"Kitchen_Countertop", "Countertop 1″"), (r"Kitchen_Sink", "Bar sink 10x10″"), (r"Kitchen_Faucet", "Faucet"),
     (r"Kitchen_Kettle", "Electric kettle"), (r"Kitchen_Outlet", "Outlet 120V + USB"),
+    # рама монитора (2026-11-26)
+    (r"MonitorMount", "Monitor swing frame"), (r"GalleyPost_Front", "Galley post (front)"),
+    (r"GalleyPostPlate_Front", "Galley post plate"), (r"MonitorJamb_(Rear|Front)", "Monitor jamb {1}"),
+    (r"MonitorJambBolt_(\d)", "Jamb bolt M8 #{1}"), (r"MonitorHinge_(\d)", "Hinge 2020 #{1}"),
+    (r"MonitorHingeLeaf_(\d)", "Hinge #{1} moving leaf"), (r"MonitorFrame_HingeStile", "Frame stile (hinge)"),
+    (r"MonitorFrame_VesaStile", "Frame stile (VESA)"), (r"MonitorFrame_ArmTop", "Frame top rail"),
+    (r"MonitorFrame_ArmBottom", "Frame bottom rail"), (r"MonitorFrame_Bracket_(\d)", "Frame corner bracket #{1}"),
+    (r"MonitorVesaPlate", "VESA 100 plate"), (r"Monitor_24", "Monitor 24\u2033"),
+    (r"MonitorBackRail", "Back rail (rest)"), (r"MonitorBackRailBracket", "Back rail bracket"),
+    (r"MonitorLatchFolded", "Draw latch #1 (folded)"), (r"MonitorLatchFolded_Keeper", "Latch #1 keeper"),
+    (r"MonitorStop", "Open stop"), (r"MonitorStopBracket", "Open stop bracket"), (r"MonitorStopBumper", "Rubber stop 4 mm"),
+    (r"MonitorLatchOpen", "Draw latch #2 (open)"), (r"MonitorLatchOpen_Keeper", "Latch #2 keeper"),
     (r"Kitchen_Fridge", "Fridge BougeRV CRX3 23 qt"), (r"Kitchen_FridgeSlide", "Fridge slide"),
     (r"Kitchen_DoorSink", "Door under sink"), (r"Kitchen_DoorUpper", "Upper cabinet door"),
     (r"Kitchen_UpperCabinet", "Upper cabinet"), (r"Kitchen_FlapBracket(\d)", "Folding bracket {1}"),

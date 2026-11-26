@@ -550,6 +550,8 @@ def shower_kitchen(S):
     skx, sky, skz = K["sink"]
     sec1_in = x_div0 - (kx0 + pt_)                         # секция мойки внутри
     sk_x0 = kx0 + pt_ + (sec1_in - skx) / 2.0
+    if K.get("sink_at") == "rear":                         # 2026-11-26: мойка с краном — к душу (кран вне зоны поворота монитора)
+        sk_x0 = kx0 + pt_ + K.get("sink_rear_gap", 10.0)
     y_s0 = y_ctf + K.get("sink_margin", (40.0, 40.0))[1]
     y_s1 = y_s0 + sky
     sink_fit = sec1_in - skx
@@ -568,9 +570,18 @@ def shower_kitchen(S):
     carc = carc.cut(cav1).cut(cav_f).cut(cav_u).cut(pocket)
     put("Kitchen_Carcass", "Короб кухни (фанера 3/4″) шириной 24″ вместе с дверцами (= поддон), 2 секции: мойка | шкафчик + "
         "холодильник; торец к душу — прямой, по краю поддона", carc, COL_CAB)
-    put("Kitchen_WallPanel", "Стенная панель 1/2″ за кухней (продолжение панели душа): поддон и кухня стоят перед ней",
-        env_solid(kx0, kl, y_sf, z_ct, z_ceil).cut(env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=pw_t)),
-        COL_WALL, 10)
+    if K.get("deco_panel_t"):
+        # 2026-11-26 (Dimitri): обшивка → утеплитель → декоративная панель → стойки. Панель тонкая, прямо на рёбрах (по скану),
+        # ЗА стойками; вешать на неё ничего нельзя — только на стойки (вырез вокруг стоек — в monitor_mount)
+        dpt_ = K["deco_panel_t"]
+        put("Kitchen_WallPanel", "Декоративная панель %.2f мм (1/4″) над столешницей — на рёбрах/утеплителе, ЗА стойками; "
+            "не несущая (всё вешается только на стойки)" % dpt_,
+            env_solid(kx0, kl, y_sf, z_ct, z_ceil, g_extra=-gap).cut(
+                env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=dpt_ - gap)), COL_WALL, 10)
+    else:
+        put("Kitchen_WallPanel", "Стенная панель 1/2″ за кухней (продолжение панели душа): поддон и кухня стоят перед ней",
+            env_solid(kx0, kl, y_sf, z_ct, z_ceil).cut(env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=pw_t)),
+            COL_WALL, 10)
     put("Kitchen_Plinth", "Цоколь кухни (в секции мойки вырезан под плиту и колёса туалета)",
         Part.makeBox(kl, (y_kb - y_kf) - pr_k, ph_k, V(kx0, y_kf + pr_k, floor_top)).cut(pocket), (0.35, 0.30, 0.25))
     top = env_solid(kx0, kl, y_ctf, z_cb, z_ct).cut(Part.makeBox(skx, sky, K["counter_th"] + 2, V(sk_x0, y_s0, z_cb - 1)))
@@ -582,10 +593,17 @@ def shower_kitchen(S):
     fct = V(sk_o.x + skx / 2.0, y_s1 + 30.0, z_ct)
     faucet = Part.makeCylinder(12.0, 260.0, fct).fuse(Part.makeCylinder(10.0, 170.0, V(fct.x, fct.y, fct.z + 250.0), V(0, -1, 0)))
     put("Kitchen_Faucet", "Кран (насос 12V включается по давлению)", faucet, COL_STEEL)
-    put("Kitchen_Kettle", "Электрочайник (от инвертора) или 12V-чайник",
-        Part.makeCylinder(85.0, 230.0, V(kx1 - 150.0, (y_kf + y_kb) / 2.0, z_ct)), (0.85, 0.85, 0.88))
-    put("Kitchen_Outlet", "Розетка 120V + USB над столешницей",
-        Part.makeBox(70.0, 20.0, 115.0, V(kx1 - 150.0 - 35.0, yw(z_ct + 150.0) - 20.0, z_ct + 120.0)), (0.95, 0.95, 0.95))
+    if K.get("kettle_in_cabinet"):                         # 2026-11-26: на столешнице у торца — зона поворота монитора
+        put("Kitchen_Kettle", "Электрочайник (12V) — хранится в шкафчике над холодильником; на столешнице у переднего торца "
+            "его не держать: там поворачивается рама монитора",
+            Part.makeCylinder(85.0, 230.0, V((x_div1 + kx1 - pt_) / 2.0, (y_kf + y_kb) / 2.0, z_sh + pt_ + 2.0)), (0.85, 0.85, 0.88))
+    else:
+        put("Kitchen_Kettle", "Электрочайник (от инвертора) или 12V-чайник",
+            Part.makeCylinder(85.0, 230.0, V(kx1 - 150.0, (y_kf + y_kb) / 2.0, z_ct)), (0.85, 0.85, 0.88))
+    ox_ = kx1 - K.get("outlet_from_end", 150.0) - 35.0
+    oy_ = (yw(z_ct + 150.0) + gap - K["deco_panel_t"]) if K.get("deco_panel_t") else yw(z_ct + 150.0)
+    put("Kitchen_Outlet", "Розетка 120V + USB над столешницей (между стойкой монитора и торцом кухни)",
+        Part.makeBox(70.0, 20.0, 115.0, V(ox_, oy_ - 20.0, z_ct + 120.0)), (0.95, 0.95, 0.95))
     fridge_x0 = x_div1 + fpad
     y_f1 = y_back_in(z_f0 + fz / 2.0)                      # холодильник — задом к стенной панели (задней стенки короба в нише нет)
     y_f0 = y_f1 - fy

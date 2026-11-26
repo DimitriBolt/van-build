@@ -4,6 +4,25 @@
 (внутренние имена `obj.Name`), смену их положения, новые последовательности анимации. Подробная история модели —
 в `git log`, решения по мебели — в `FURNITURE_MEMORY.md`.
 
+## 2026-11-26 — Claude: поворотная рама монитора 24″ на стойке у кухни (rect_pan)
+
+Dimitri: на новой стойке у кухни (фото 2026-11-25, перед кухней, за водительским сиденьем) — поворотная рама из 2020 с
+монитором VESA 100; сложена — вдоль борта над столешницей (ниже шкафчика), экран к сдвижной двери; открыта на 90° — экран к
+лобовому. Монитор 23.8–24″. В фургоне: обшивка → утеплитель → декоративная панель → стойки; вешать — только на стойки.
+- Новый раздел `vanmodel/monitor_mount.py` (`mount`, `report`), параметры `MONITOR_MOUNT` (params_rect.py),
+  якорь `ANCHORS["galley_post"]` (рулетка: передняя грань стойки в 58.0″ от задней грани Bed post driver front → X 2983.5).
+- Новые детали (группа `MonitorMount`): `GalleyPost_Front`, `GalleyPostPlate_Front`; неподвижные — `MonitorJamb_Rear/Front`,
+  `MonitorJambBolt_1/2`, `MonitorHinge_1/2`, `MonitorBackRail`, `MonitorBackRailBracket`, `MonitorLatchFolded_Keeper`,
+  `MonitorStop`, `MonitorStopBracket`, `MonitorStopBumper`, `MonitorLatchOpen`; поворачиваются (+90° вокруг Z, ось
+  X 2973.49, Y 903.0667) — `MonitorFrame_HingeStile/VesaStile/ArmTop/ArmBottom`, `MonitorFrame_Bracket_1..4`,
+  `MonitorHingeLeaf_1/2`, `MonitorVesaPlate`, `Monitor_24`, `MonitorLatchFolded`, `MonitorLatchOpen_Keeper`.
+- Анимация `animation/sequences/monitor.py` (Bolt Group +0.25): поворот свободен, в конце — касание резинового упора (задумано).
+- Кухня (shower_rect.py): `Kitchen_WallPanel` — теперь декоративная панель 1/4″ на рёбрах, ЗА стойками (было: 1/2″ в 60 мм
+  от обшивки, перед стойками), с вырезом вокруг стойки; мойка с краном сдвинута к душу (`sink_at="rear"`, кран — вне радиуса
+  поворота монитора, запас 42 мм); `Kitchen_Kettle` — в шкафчике над холодильником; `Kitchen_Outlet` — X 3040..3110.
+- Чертёж `docs/monitor_mount_drawing.png` (`tools/drawings/monitor_mount.py`), виды `docs/renders/monitor_*.png`
+  (`tools/render_monitor.py`).
+
 ## 2026-11-20 (вечер) — Claude: этажерка — передние концы реек вровень, рейка прохода НА стойках, раскрой 2020 (rect_pan)
 
 Dimitri: 1) передние концы реек — на одном уровне (полка как скамейка / под сиденье вперёд); 2) раскрой из палок 2440 мм;
