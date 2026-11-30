@@ -90,6 +90,17 @@ BUY_URLS = {
     r"MonitorLatchFolded(_Keeper)?": "https://www.amazon.com/s?k=small+toggle+draw+latch+stainless+steel+1.5+inch",
     "MonitorMagnet_Open": "https://www.amazon.com/s?k=20mm+x+6mm+neodymium+cup+magnet+countersunk+hole",
     "MonitorMagnetStrike_Open": "https://www.amazon.com/s?k=2020+aluminum+extrusion+drop+in+T+nut+M4+steel",
+    # ── багажник на крыше и панели (2026-11-20) ──
+    r"SolarPanel_R\dC\d(_Frame)?": "https://www.amazon.com/dp/B0FFGWN782",   # Rvpozwer 100W 18BB N-Type, 10 шт.
+    r"RoofMount(Rubber)?_\w+": "https://www.amazon.com/dp/B0D9VN67HN",        # BSWAN Van Roof Rack Mount Kit, 6 шт.
+    r"RoofRail_\w+": "https://www.amazon.com/dp/B0CLH49RGM",                 # CtopoGo V-Slot 2040, 2000 мм, 4 шт. (2026-11-29)
+    r"RoofCross_\w+": "https://www.amazon.com/dp/B0F83QJV1M",                # SeekLiny V-Slot 2020, 2440 мм, 10 шт.
+    r"RoofSplicePlate_\w+": "https://www.amazon.com/s?k=2020+aluminum+extrusion+straight+joining+plate+4+hole",
+    r"RoofSplice_\w+": "https://www.amazon.com/dp/B0CFVB9266",                # BLCCLOY 2020 straight connector 100 мм, 10 шт.
+    r"RoofCrossBracket_\w+": "https://www.amazon.com/s?k=2020+corner+bracket+20x28+M5+T+nut+screw+20+sets",
+    r"RoofTiePlate_\w+": "https://www.amazon.com/s?k=2020+2+hole+straight+joining+plate+40x18",
+    r"RoofCrossBolt_\w+": "https://www.amazon.com/s?k=M5x35+button+head+ISO+7380+screw+zinc",
+    "RoofFlueBoard": "https://www.homedepot.com/s/3%2F4%20in.%20marine%20plywood",   # фанера 3/4″ marine / exterior
 }
 
 
@@ -215,6 +226,16 @@ EN_LABELS = [
     (r"CabPass_(\d)_Door", "Cabinet passenger {1} door"), (r"CabDrv_(\d)", "Cabinet driver {1}"),
     (r"CabDrv_(\d)_Door", "Cabinet driver {1} door"),
     (r"Openings", "Door openings"), (r"Opening_SlidingDoor", "Sliding door opening"),
+    (r"RoofRack", "Roof rack + solar"), (r"RoofPin_(pY|nY)_(\d)", "Roof pin {1} #{2}"),
+    (r"RoofMount_(pY|nY)_(\d)", "Roof mount BSWAN {1} #{2}"), (r"RoofMountRubber_(pY|nY)_(\d)", "Roof mount rubber {1} #{2}"),
+    (r"RoofRail_(pY|nY)_L(\d)([ab]?)", "Roof rail {1} L{2}{3}"), (r"RoofRail_(pY|nY)_([ab])", "Roof rail 2040 {1} {2}"),
+    (r"RoofSplice_(pY|nY)_([oi])(\d)", "Rail splice {1} {2}{3}"), (r"RoofSplicePlate_(pY|nY)_(\d)", "Rail splice plate {1} #{2}"),
+    (r"RoofMountBolt_(pY|nY)_(\d)([ab])", "Mount bolt {1} #{2}{3}"), (r"RoofSplice_(pY|nY)_L(\d)_([oi])", "Rail splice {1} L{2} {3}"),
+    (r"RoofTiePlate_(pY|nY)_(\d+)", "Rail tie plate {1} #{2}"), (r"RoofCross_(\d)", "Roof crossbar #{1}"),
+    (r"RoofCrossBracket_(\d)_(pY|nY)_([rf])", "Crossbar bracket #{1} {2} {3}"),
+    (r"RoofCrossBracket_(\d)_(pY|nY)", "Crossbar bracket #{1} {2}"), (r"RoofCrossBolt_(\d)_(pY|nY)", "Crossbar end bolt #{1} {2}"),
+    (r"RoofFlueBoard", "Flue board (plywood)"),
+    (r"SolarPanel_R(\d)C(\d)", "Solar panel R{1}C{2}"), (r"SolarPanel_R(\d)C(\d)_Frame", "Solar panel R{1}C{2} frame"),
     (r"Opening_RearDoors", "Rear doors opening"), (r"RearDoorLeaf_Driver", "Rear door leaf (driver)"),
     (r"RearDoorLeaf_Passenger", "Rear door leaf (passenger)"),
 ]
