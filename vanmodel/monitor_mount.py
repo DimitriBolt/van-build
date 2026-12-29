@@ -83,7 +83,7 @@ def mount(S):
     add_box(doc, "GalleyPost_Front", "Стойка у кухни (strut 1-5/8 × 13/16″, L=%.0f, уже стоит; X=%.0f по рулетке 2026-11-25) — "
             "на ней висит рама монитора" % (BED["post_len"], xp), (sw, sd, BED["post_len"]), (xp - sw / 2.0, ys, zp0),
             color=COL_STRUT, group=g)
-    STRUT_HOLE0["GalleyPost_Front"] = AP["hole0_z"] - pt
+    STRUT_HOLE0["GalleyPost_Front"] = AG.get("hole0_z", AP["hole0_z"]) - pt
     post = Part.makeBox(sw, sd, BED["post_len"], V(xp - sw / 2.0, ys, zp0))
 
     # ═══════ косяки: задний — на спинке стойки, передний — перед ним; 2 болта M8 насквозь в овалы ═══════

@@ -145,7 +145,7 @@ BED = {
     "post_rear_x":   None,   # None = от D-стойки через post_from_dpillar (или задать число)
     "post_front_x":  None,   # None = post_rear_x + post_spacing
     "post_from_dpillar": 91.0,
-    "post_spacing":  1174.3, # = 1220 (лист настила) − 41 (ширина стойки): настил перекрывает обе стойки
+    "post_spacing":  1174.3, # догадка «1220 (лист настила) − 41 (стойка)»; замер 2026-12-28 по пасс. борту — 1215 (ANCHORS)
     "post_len":      ANCHORS["bed_posts"]["len"],   # ≈49.5″ — грубо (фото 3, 9), уточнить
     "post_wall_gap":    ANCHORS["bed_posts"]["wall_gap"]["nY"],   # (по бортам — ANCHORS) зелёная проставка между стойкой и ребром кузова
     "plate":   (79.4, 127, 0.9),  # пластина под стойкой — Simpson TP35 3-1/8×5″, 20 ga (опознана и промерена

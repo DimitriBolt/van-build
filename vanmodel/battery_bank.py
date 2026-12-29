@@ -536,7 +536,7 @@ def bank(S):
             ply = ply.cut(Part.makeBox(pb.XLength + 4, pb.YLength + 4, BK["shelf_th"] + 2,
                                        App.Vector(pb.XMin - 2, pb.YMin - 2, z_l1 - 1)))
         dps_ = dp_shapes[ps]
-        for dxo in (-eg_, 0.0, eg_):                         # зазор ends_gap вокруг D-стойки
+        for dxo in (-eg_, 0.0, eg_, eg_ + AR.get("dpillar_fix_x", 0.0)):                         # зазор ends_gap вокруг D-стойки
             for dyo in (-eg_, 0.0, eg_):
                 ply = ply.cut(dps_.translated(App.Vector(dxo, dyo, 0)))
         for xc_ in posts_x:                                  # выборка ⌀10×3 под головки винтов M5 (рейка ↔ стойки)

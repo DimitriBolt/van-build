@@ -179,7 +179,7 @@ STEPS = [
         'step_time': 0.01,
         'revolutions': -0.113889,
         'parts': [
-            {'name': 'BankShelf', 'vec': (1.0, 0.0, 0.0), 'rot_axis': (1.0, 0.0, 0.0), 'rot_center': (900.0, -745.0, 500.0)},  # Battery shelf
+            {'name': 'BankShelf', 'vec': (1.0, 0.0, 0.0), 'rot_axis': (1.0, 0.0, 0.0), 'rot_center': (900.0, -745.0, 504.3)},  # Battery shelf
         ],
     },
     {   # 13

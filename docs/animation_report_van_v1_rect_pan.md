@@ -26,23 +26,22 @@
     ▶ 8 «21 B2 — с прохода в «окно» (место B3)» — к борту водителя 300 мм: свободно (1 дет.)
     ▶ 9 «20 B2 — сверху» — вверх 1500 мм: свободно (1 дет.)
     ▶ 10 «19 Упоры — на полку (за B2 и перед B4)» — к борту водителя 300 мм: свободно (2 дет.)
-    ▶ 11 «18 Упоры батарей — сверху» — вверх 1500 мм: свободно (2 дет.); в конце хода ближе всего: 147 мм — «Battery stop (rear)» (BankStop_ShelfRear) ↔ «Rib X=160» (Rib_x0160)
-    ▶ 12 «17 Полка — опустить на рейки» — поворот -41°:
-        ⓘ «Battery shelf» (BankShelf): через 2° из 41 выходит за кузов («Rib X=160» (Rib_x0160))
+    ▶ 11 «18 Упоры батарей — сверху» — вверх 1500 мм: свободно (2 дет.); в конце хода ближе всего: 150 мм — «Battery stop (rear)» (BankStop_ShelfRear) ↔ «Rib X=160» (Rib_x0160)
+    ▶ 12 «17 Полка — опустить на рейки» — поворот -41°: свободно (1 дет.); в конце хода ближе всего: 89 мм — «Battery shelf» (BankShelf) ↔ «Rear door pillar passenger» (Pillar_Rear_nY)
     ▶ 13 «16 Полка — сверху, под наклоном 41°» — вверх 1550 мм:
-        ⓘ «Battery shelf» (BankShelf): через 270 мм из 1550 выходит за кузов («Rib X=160» (Rib_x0160))
+        ⓘ «Battery shelf» (BankShelf): через 297 мм из 1550 выходит за кузов («Rib X=160» (Rib_x0160))
     ▶ 14 «15 L-пластины — под рейки и поперечины» — к борту водителя 300 мм: свободно (4 дет.); в конце хода ближе всего: 81 мм — «L-plate Rear_Wall» (BankLPlate_Rear_Wall) ↔ «Slide leg passenger 1» (Drawer_Leg_passenger_1)
     ▶ 15 «14 Поперечины этажерки и L-пластины — сверху» — вверх (наклонно: 0.00, 0.03, 1.00) 1550 мм:
-        ⓘ «Rack crossbar Rear» (BankCross_Rear): через 1193 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
-        ⓘ «Rack crossbar Front» (BankCross_Front): через 614 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
-        ⓘ «L-plate Front_Wall» (BankLPlate_Front_Wall): через 1369 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
-        ⓘ «L-plate Front_Inner» (BankLPlate_Front_Inner): через 1377 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
+        ⓘ «Rack crossbar Rear» (BankCross_Rear): через 1188 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
+        ⓘ «Rack crossbar Front» (BankCross_Front): через 605 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
+        ⓘ «L-plate Front_Wall» (BankLPlate_Front_Wall): через 1365 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
+        ⓘ «L-plate Front_Inner» (BankLPlate_Front_Inner): через 1372 мм из 1550 выходит за кузов («Rib X=1818» (Rib_x1818))
         остальные свободно: BankLPlate_Rear_Wall, BankLPlate_Rear_Inner
-    ▶ 16 «13 Винты M5: рейка прохода ↔ ножки #1, #2» — к борту пассажира 100 мм: свободно (2 дет.); в конце хода ближе всего: 41 мм — «Rail screw M5 Leg2» (BankRailScrew_Leg2) ↔ «Wheel arch passenger» (WheelArch_nY)
+    ▶ 16 «13 Винты M5: рейка прохода ↔ ножки #1, #2» — к борту пассажира 100 мм: свободно (2 дет.); в конце хода ближе всего: 45 мм — «Rail screw M5 Leg2» (BankRailScrew_Leg2) ↔ «Wheel arch passenger» (WheelArch_nY)
     ▶ 17 «12 Рейка прохода — на стойки P3f и переднюю, вплотную к ножкам ящика; винты M5 — сверху» — вверх 1550 мм:
-        ⓘ «Rack rail (aisle side)» (BankRail_Inner): через 1277 мм из 1550 выходит за кузов («Rib X=160» (Rib_x0160))
-        ⓘ «Rail screw M5 Leg1» (BankRailScrew_Leg1): через 1202 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
-        ⓘ «Rail screw M5 Leg2» (BankRailScrew_Leg2): через 1202 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
+        ⓘ «Rack rail (aisle side)» (BankRail_Inner): через 1274 мм из 1550 выходит за кузов («Rib X=160» (Rib_x0160))
+        ⓘ «Rail screw M5 Leg1» (BankRailScrew_Leg1): через 1198 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
+        ⓘ «Rail screw M5 Leg2» (BankRailScrew_Leg2): через 1198 мм из 1550 выходит за кузов («Body rail passenger Z=1700 #1» (Rail_nY_z1700_s1))
         остальные свободно: BankRailScrew_P3f, BankRailScrew_Front
     ▶ 18 «11 Ножки ящика #1, #2 со скобами, стойки P3f и передняя с пластинами» — вверх 2000 мм: свободно (8 дет.)
     ▶ 19 «10 Клин B1 ↔ арка» — к борту водителя 350 мм: свободно (1 дет.); в конце хода ближе всего: 97 мм — «Wedge B1 / arch» (BankWedge_B1Arch) ↔ «Floor ridge #4» (FloorCorrugation_y_0586)
@@ -52,7 +51,7 @@
     ▶ 23 «06 Болты M8: рейка ↔ стойки кровати P1, Pf» — к борту водителя 350 мм: свободно (2 дет.)
     ▶ 24 «05 Рейка у борта — к стойкам кровати P1, Pf» — к борту водителя 250 мм: свободно (1 дет.); в конце хода ближе всего: 0 мм — «Rack rail (wall side)» (BankRail_Wall) ↔ «Arch pad 1» (BankArchPad_1)
     ▶ 25 «04 Рейка у борта, болты, резина — сверху в проход» — вверх 1600 мм:
-        ⓘ «Rack rail (wall side)» (BankRail_Wall): через 1344 мм из 1600 выходит за кузов («Rib X=1818» (Rib_x1818))
+        ⓘ «Rack rail (wall side)» (BankRail_Wall): через 1340 мм из 1600 выходит за кузов («Rib X=1818» (Rib_x1818))
         остальные свободно: BankRailBolt_P1, BankRailBolt_Pf, BankArchPad_1, BankArchPad_2
     ▶ 26 «03 Снять поперечины кровати #1–#3» — вниз 1200 мм:
         ⓘ «Bed crossbar #1» (BedCross_1): через 287 мм из 1200 выходит за кузов («Body rail driver Z=1700 #1» (Rail_pY_z1700_s1))
@@ -90,5 +89,5 @@
         · «SUP bag picture (top)» (Drawer_Upper_BagPicture): не твёрдое тело — не проверяется
         остальные свободно: Drawer_Upper, Drawer_Upper_Tailgate, Drawer_Upper_TailgateHinge, Drawer_Upper_Bag
     ▶ 2 «Откидной борт — откинуть назад на 90°» — поворот -90°: свободно (1 дет.)
-  Итого: шагов 37 — свободно 23, ⚠ упирается 1, ⓘ выходит за кузов 11, прочее 2
+  Итого: шагов 37 — свободно 24, ⚠ упирается 1, ⓘ выходит за кузов 10, прочее 2
 ```
