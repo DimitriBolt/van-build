@@ -269,7 +269,8 @@ def floor(S):
     # 2026-11-09: арки и D-стойки — каждый борт по своим ANCHORS (после замера могут различаться)
     WA = {sg_: dict(WHEEL_ARCH, **ANCHORS["arch"][tg_]) for sg_, tg_ in ((+1, "pY"), (-1, "nY"))}
     DPs = {sg_: dict(DPILLAR, **ANCHORS["dpillar"][tg_]) for sg_, tg_ in ((+1, "pY"), (-1, "nY"))}
-    arch_ywall = y_at_z(half, 0.0)                     # стена у пола (внутр. поверхность)
+    BW = ANCHORS.get("body_width") or {}               # 2026-12-29: ширина у пола — замер, а не скан
+    arch_ywall = BW.get("floor_wall") or y_at_z(half, 0.0)   # «стена у пола»: от неё — арки и D-стойки
     arch_x0 = W["center_x"] - W["len_x_wall"] / 2.0
     arch_x1 = W["center_x"] + W["len_x_wall"] / 2.0
 
@@ -304,7 +305,7 @@ def floor(S):
         fl_g = doc.addObject("App::DocumentObjectGroup", "FloorBuildup")
         fl_g.Label = "Пол: XPS F-150 1″ + фанера 1/2″ (по факту)"
         frame.addObject(fl_g)
-        fhw = floor_hw - FLOOR["edge_gap"]
+        fhw = BW.get("ply_half") or (floor_hw - FLOOR["edge_gap"])
         z_xps = floor_top
         z_ply = z_xps + FLOOR["xps_th"]
         cut_h = z_ply + FLOOR["ply_th"] + 10.0

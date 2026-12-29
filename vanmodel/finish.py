@@ -78,7 +78,8 @@ BUY_URLS = {
         r"BankLPlate_\w+": "https://www.amazon.com/s?k=2020+L+shape+joining+plate+5+hole+aluminum+extrusion",
     r"BankBracket_\w+": "https://www.amazon.com/s?k=2020+aluminum+extrusion+corner+bracket+20x28+T+nut+M5+kit",
     r"BankRailScrew_\w+": "https://www.amazon.com/s?k=M5+T+slot+drop+in+nut+M5x30+screw+2020+extrusion",
-    r"BankRailBolt_\w+": "https://www.amazon.com/s?k=M8x60+hex+bolt+nut+washer+set+stainless",
+    r"BankRailBolt_\w+": "https://www.amazon.com/s?k=M8x80+hex+bolt+zinc+plated+class+8.8+nut+washer",
+    r"BedPostClamp_\w+": "https://www.amazon.com/s?k=M8x60+hex+bolt+zinc+plated+class+8.8+nylon+lock+nut+washer",
     r"Drawer_Leg_\w+": "https://www.amazon.com/dp/B0F83QJV1M",      # SeekLiny 10Pcs V Slot 2020 Aluminum Extrusion 2440mm (ASIN B0F83QJV1M), $149.99
     "Shower_PanRect": "https://a.co/d/09SdfkLC",      # поддон RecPro RP-SP-3624 36×24×5″, Right Drain (Amazon B089DJX71P)
     # рама монитора (2026-11-26)
@@ -137,6 +138,8 @@ EN_LABELS = [
     # кровать
     (r"Bed_StrutFrame", "Bed"), (r"BedPostPlate_(pY|nY)_(rear|front)", "Bed post plate {1} {2}"),
     (r"BedPostBodyBolt_(pY|nY)_(rear|front)", "Bed post body bolt {1} {2}"),
+    (r"BedPost_(pY|nY)_(rear|front)_2", "Bed post {1} {2} (2nd half)"),
+    (r"BedPostClamp_(pY|nY)_(rear|front)_(\d)", "Post clamp bolt M8 {1} {2} #{3}"),
     (r"BedPost_(pY|nY)_(rear|front)", "Bed post {1} {2}"), (r"BedSideRail_(pY|nY)", "Bed side rail {1}"),
     (r"BedCross_(\d)", "Bed crossbar #{1}"), (r"BedDeck", "Bed deck"), (r"BedMattress", "Mattress"),
     (r"BedWallLedger2x4", "Wall ledger 2x4"), (r"BedWallPanel", "Wall plywood above deck"),

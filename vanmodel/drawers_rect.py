@@ -13,6 +13,7 @@ import os
 import FreeCAD as App
 import Part
 
+from .anchors import ANCHORS
 from .common import COL_STRUT, add_shape
 from .vslot import vslot_2020, vslot_x, vslot_y   # noqa: F401  (раньше были здесь)
 from .params_rect import DRAWERS_RECT, SHELF_RECT, WATER_RECT
@@ -73,10 +74,20 @@ def drawers(S):
     zu0 = locker_top + U["above_locker"]                               # низ ящика — над акриловой крышкой локера
     zu1 = z_top_lim - U["top_gap"]                                     # верх ящика (под поперечинами кровати)
     y_out = pil.YMin - U["door_gap"]                                   # наружная плоскость направляющих (|Y|) — в проёме дверей
+    ri_ = gobj("BankRail_Inner")                                       # 2026-12-29: ножки — вплотную к рейке прохода этажерки
+    if ri_ is not None:
+        y_out = min(y_out, -ri_.Shape.BoundBox.YMax - U["leg"])
     y_box = y_out - SL["T"]                                            # наружная грань ящика (|Y|) пассажирской стороны: между направляющими
     y_box_d = min(U.get("driver_y_box", y_box), y_box)                 # водительская сторона сужена — колодец над аркой (люки в кровати)
+    RD = ANCHORS.get("rear_door") or {}
+
+    def door_x(z_rel):
+        """X внутренней грани закрытой задней двери на высоте z_rel над полом (замер на двух высотах, между ними — по прямой)."""
+        (za_, xa_), (zb_, xb_) = RD["low"], RD["high"]
+        t_ = min(1.0, max(0.0, (z_rel - za_) / (zb_ - za_)))
+        return xa_ + (xb_ - xa_) * t_
     xu0, xu1 = U["x_rear"], xb_end - U["front_gap"]                    # 2026-11-12: ящик доведён вперёд до края щита кровати (направляющие короче — 44″)
-    put("Drawer_Upper", "Верхний ящик (фанера 1/2″): X %.0f..%.0f, Y %.0f..%.0f, ширина %.0f мм (%.1f″) — пассажирская сторона на весь проём дверей, "
+    put("Drawer_Upper", "Верхний ящик (фанера 1/2″): X %.0f..%.0f, Y %.0f..%.0f, ширина %.0f мм (%.1f″) — пассажирская сторона — до ножек у рейки этажерки батарей, "
         "водительская сужена до Y %.0f (колодец над аркой), высота %.0f мм (%.1f″), низ %.0f мм над полом (над локером баллона: его верх %.0f); "
         "выезжает НАЗАД на SLIDEWAY" % (
             xu0, xu1, -y_box, y_box_d, y_box + y_box_d, (y_box + y_box_d) / 25.4, y_box_d, zu1 - zu0, (zu1 - zu0) / 25.4,
@@ -214,6 +225,10 @@ def drawers(S):
                                                                    bgb.YMin - (ib.YMin + tw), (ib.YMax - tw) - bgb.YMax)))
     checks.append(("баул ↔ дно ящика (касается: 0)", bgb.ZMin - (zu0 + tb)))
     checks.append(("верхний ящик ↔ нижний ящик (зазор по высоте)", zu0 - zl1))
+    if RD:                                                               # 2026-12-29: закрытая задняя дверь (замер)
+        checks.append(("нижний ящик ↔ закрытая задняя дверь", xl0 - door_x(zl1 - floor_top)))
+        checks.append(("верхний ящик ↔ закрытая задняя дверь", min(xu0, parts["Drawer_Upper_TailgateHinge"].BoundBox.XMin)
+                       - door_x(zu1 - floor_top)))
     checks.append(("верх верхнего ящика ↔ поперечины кровати", z_top_lim - zu1))
     checks.append(("нижний ящик: запас до края поддона / до ножки P3", min(pan.YMin - y_drv, y_pass - p3.YMax)))
     # ═══════ БАК ВОДЫ (Class A Customs): сзади от туалета, водительский борт, справа от нижнего ящика, под верхним ящиком ═══════
@@ -242,6 +257,9 @@ def drawers(S):
         dmin, nmin = min((tank.distToShape(s_)[0], n_) for n_, s_ in obst2 + [(n_, s_) for n_, s_ in parts.items()
                                                                            if n_.startswith("Drawer_") and "Wheel" not in n_ or "Wheel" in n_])
         checks.append(("бак воды: ближе всего «%s»" % nmin, dmin))
+        if RD:
+            checks.append(("%sбак воды (со штуцерами) ↔ закрытая задняя дверь" % (
+                "⚠ " if tx0 - 22.0 < door_x(th_) else ""), tx0 - 22.0 - door_x(th_)))
         water_summary = dict(model=WR["model"], gal=WR["gal"], x=(tx0, tx1), y=(ty0, ty0 + tw_), h=th_, dims=WR["dims"],
                              gap_up=zu0 - (floor_top + th_))
     drawers_summary = dict(
@@ -264,7 +282,7 @@ def report(S):
           "(%.1f″), от %.0f до %.0f мм над полом; объём ≈ %.0f л; ход %.0f мм" % (
               l["x"][0], l["x"][1], l["x"][1] - l["x"][0], l["y"][0], l["y"][1], l["width"], l["width"] / 25.4, l["h"], l["h"] / 25.4,
               l["z"][0], l["z"][1], l["vol"], l["travel"]))
-    print("  ВЕРХНИЙ (SLIDEWAY 44″, НАЗАД): X %.0f..%.0f, ширина %.0f мм (%.1f″) — пассажирская сторона на весь проём дверей (направляющие на |Y|=%.0f), водительская сужена до Y=%.0f; "
+    print("  ВЕРХНИЙ (SLIDEWAY 44″, НАЗАД): X %.0f..%.0f, ширина %.0f мм (%.1f″) — пассажирская сторона до ножек у рейки этажерки (направляющие на |Y|=%.0f), водительская сужена до Y=%.0f; "
           "высота %.0f мм (%.1f″), от %.0f до %.0f мм над полом (верх локера баллона %.0f); объём ≈ %.0f л; ход %.0f мм" % (
               u["x"][0], u["x"][1], u["width"], u["width"] / 25.4, u["y_out"], u["y_d"], u["h"], u["h"] / 25.4, u["z"][0], u["z"][1],
               u["locker_top"], u["vol"], u["travel"]))
@@ -315,7 +333,7 @@ def shelf(S):
     za_list = (max(H["tiers"][0], locker_top + H["gap_toilet"] - 20.0), H["tiers"][1])
     # колонна у переднего наружного угла: от арки (через резину) до низа фанеры верхнего яруса; под свес 460 мм до задней стенки душа
     yc0 = y_out - 22.0
-    xc0 = x1 - 20.0
+    xc0 = min(x1 - 20.0, H.get("col_x_max", 1e9))                      # колонна — на пологом верху арки, а не на её скате
     arch = doc.getObject("WheelArch_pY").Shape
     z_arch = 0.0
     for dx_ in (0.0, 20.0):                                            # крона арки — в точке опоры, самая высокая по углам колонны

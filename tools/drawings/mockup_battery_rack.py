@@ -108,7 +108,7 @@ def main():
     t.add_patch(Polygon([(w[0], wall), (w[0] + 71, q(w)[0]), (w[3] - 71, q(w)[0]), (w[3], wall)], fc="#cfd8dc", ec="#607d8b"))
     d = bb("DPillarFace_nY_ref")
     t.add_patch(Polygon([(d[0], wall), (d[3], wall), (d[3] - 30, q(d)[0]), (d[0], q(d)[0])], fc="#eceff1", ec="#90a4ae"))
-    for n in ("BedPost_nY_rear", "BedPost_nY_front"):
+    for n in [n_ for n_ in ("BedPost_nY_rear", "BedPost_nY_rear_2", "BedPost_nY_front") if n_ in P]:
         b = bb(n)
         box(t, b[0], b[3], *q(b), fc="#90a4ae", z=4)
     for num, n, c in STEPS:

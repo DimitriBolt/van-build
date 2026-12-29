@@ -11,11 +11,11 @@ from .common import COL_STRUT, _INTENDED, add_shape
 # Профиль shallow 1-5/8 × 13/16″, 14 ga; в спинке овалы 9/16 × 1-1/8″ с шагом 2″. Ориентация — по фото Dimitri
 # (стойка кровати: отверстия видны из салона; рейка кровати — спинкой к спинке стойки, паз в салон; P3 ↔ рейка
 # у прохода — спинка к спинке), остальное — предположение (Dimitri поправит).
-STRUT = {"W": 41.3, "D": 20.6, "t": 1.9, "slot_open": 22.0, "lip_ret": 6.0,
+STRUT = {"W": 41.3, "D": 20.6, "D_full": 41.3, "t": 1.9, "slot_open": 22.0, "lip_ret": 6.0,
          "hole": (28.6, 14.3), "pitch": 50.8, "hole0": 25.4}
 # имя (regex) → куда смотрит СПИНКА: "aisle" (в проход), "wall" (к борту), "+X/-X/+Z/-Z" (мировые оси)
 STRUT_BACK = [
-    (r"BedPost_(pY|nY)_(rear|front)$", "aisle"),    # фото 2: отверстия видны из салона, паз к кузову
+    (r"BedPost_(pY|nY)_(rear|front)(_2)?$", "aisle"),    # фото 2: отверстия видны из салона, паз к кузову (_2 — вторая половинка)
     (r"GalleyPost_Front$", "aisle"),                # стойка у кухни (фото 2026-11-25) — как стойки кровати
     (r"BedSideRail_(pY|nY)$", "wall"),              # фото: спинкой к спинке стойки, паз в салон
     (r"BedCross_\d$", "-X"),                       # ? стоит на ребре; спинка назад (к задним дверям)
@@ -47,6 +47,8 @@ def strut_shape(bb, back, side_sign, hole0=None):
     if nax == la:
         return None
     wa = ({"X", "Y", "Z"} - {la, nax}).pop()
+    if abs((ext[nax][1] - ext[nax][0]) - STRUT["D_full"]) < 3.0:              # полный профиль 1-5/8 × 1-5/8″ (2026-12-29)
+        D = STRUT["D_full"]
     if abs((ext[nax][1] - ext[nax][0]) - D) > 3.0 or abs((ext[wa][1] - ext[wa][0]) - W) > 3.0:
         return None
     L = ext[la][1] - ext[la][0]

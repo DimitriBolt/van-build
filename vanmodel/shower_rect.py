@@ -167,14 +167,28 @@ def shower_kitchen(S):
     z_ceil = crown - K["roof_clear"]
     prof_z = sorted(z for _, z in half if z < crown)
 
-    def yw(z):                                       # |Y| плоскости стенной панели (обшивка − gap) на высоте z
-        return y_at_z(half, min(z, prof_z[-1])) - gap
+    # 2026-12-29 (замер ширины по стойкам): стенка душа и кухня стоят ПЕРЕД стойками кровати/кухни (грань |Y| 912.7), панель за
+    # стойками — у плоскости их спинок (933.3). Поддон заходит за плоскость стенки на −wall_clear и должен пройти перед стойкой.
+    y_post = S.post_in_s[ks]
+    # Выше, на высоте продольной рейки кровати (идёт до передней стойки, |Y| 892), стенка отступает и от неё: лёгкий наклон,
+    # как у борта (15 мм на 60 см).
+    y_lim0 = y_post - 3.3 - max(0.0, -R["wall_clear"])            # у бортика поддона
+    y_lim1 = min(y_lim0, S.rail_in_s[ks] - 6.5)                   # от рейки кровати и выше
+    z_lim0, z_lim1 = floor_top + R["H"], S.z_rail_top - sw - 15.0
 
-    def env_solid(x0_, xl, y_front, z0, z1, g_extra=0.0):
-        """Призма вдоль X: спереди |Y|=y_front, сзади — по завалу борта (обшивка − gap − g_extra)."""
+    def yw(z):                                       # |Y| плоскости стенной панели на высоте z: обшивка − gap, но перед стойками
+        t_ = min(1.0, max(0.0, (z - z_lim0) / (z_lim1 - z_lim0)))
+        return min(y_at_z(half, min(z, prof_z[-1])) - gap, y_lim0 + (y_lim1 - y_lim0) * t_)
+
+    def y_deco(z):                                   # |Y| наружной грани декоративной панели ЗА стойками (по рёбрам / спинкам стоек)
+        return min(y_at_z(half, min(z, prof_z[-1])), post_out_s[ks] + (K.get("deco_panel_t") or 0.0) + 0.5)
+
+    def env_solid(x0_, xl, y_front, z0, z1, g_extra=0.0, yfun=None):
+        """Призма вдоль X: спереди |Y|=y_front, сзади — по плоскости стенки yfun (по умолчанию yw) минус g_extra."""
+        yfun = yfun or yw
         pts = [(y_front, z0), (y_front, z1)]
         zs = [z1] + [z for z in reversed(prof_z) if z0 < z < z1] + [z0]
-        pts += [(yw(z) - g_extra, z) for z in zs]
+        pts += [(yfun(z) - g_extra, z) for z in zs]
         vec = [V(x0_, ks * y, z) for y, z in pts]
         return Part.Face(Part.makePolygon(vec + [vec[0]])).extrude(V(xl, 0, 0))
 
@@ -225,7 +239,7 @@ def shower_kitchen(S):
     if plane is None:
         zc0 = z_pan0
         pl_pts = []
-        grid = [(xi, yi) for xi in range(0, 140, 4) for yi in range(0, 200, 5)]
+        grid = [(xi, yi) for xi in range(0, 140, 4) for yi in range(0, 260, 5)]
         try:                                              # быстро: вертикальные лучи по триангуляции арки (раньше — 1400 булевых common, ~5 мин)
             import numpy as np
             vs_, ts_ = arch_s.tessellate(0.5)
@@ -275,6 +289,7 @@ def shower_kitchen(S):
         nrm = V(-1.0 / pb_, 1.0 / pa_, -1.0 / pc_)        # нормаль к плоскости — в сторону угла (в абсолютных осях)
         nrm.normalize()
         plate_sh = Part.Face(Part.makePolygon(tri + [tri[0]])).extrude(nrm * 12.0)
+        plate_sh = plate_sh.common(Part.makeBox(600.0, 900.0, 900.0, V(x0, y_wall - 900.0, z_pan0)))   # кромки — заподлицо с поддоном и полом
     uc = lambda v_: 0.0
     pan = body
     put("Shower_PanRect", "%s: на полу, узкая грань вровень с краем щита кровати (X=%.0f), слив %s, угол у арки срезан одной "
@@ -576,8 +591,8 @@ def shower_kitchen(S):
         dpt_ = K["deco_panel_t"]
         put("Kitchen_WallPanel", "Декоративная панель %.2f мм (1/4″) над столешницей — на рёбрах/утеплителе, ЗА стойками; "
             "не несущая (всё вешается только на стойки)" % dpt_,
-            env_solid(kx0, kl, y_sf, z_ct, z_ceil, g_extra=-gap).cut(
-                env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=dpt_ - gap)), COL_WALL, 10)
+            env_solid(kx0, kl, y_sf, z_ct, z_ceil, yfun=y_deco).cut(
+                env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=dpt_, yfun=y_deco)), COL_WALL, 10)
     else:
         put("Kitchen_WallPanel", "Стенная панель 1/2″ за кухней (продолжение панели душа): поддон и кухня стоят перед ней",
             env_solid(kx0, kl, y_sf, z_ct, z_ceil).cut(env_solid(kx0 - 1, kl + 2, y_sf - 5, z_ct - 1, z_ceil + 1, g_extra=pw_t)),
@@ -601,7 +616,7 @@ def shower_kitchen(S):
         put("Kitchen_Kettle", "Электрочайник (от инвертора) или 12V-чайник",
             Part.makeCylinder(85.0, 230.0, V(kx1 - 150.0, (y_kf + y_kb) / 2.0, z_ct)), (0.85, 0.85, 0.88))
     ox_ = kx1 - K.get("outlet_from_end", 150.0) - 35.0
-    oy_ = (yw(z_ct + 150.0) + gap - K["deco_panel_t"]) if K.get("deco_panel_t") else yw(z_ct + 150.0)
+    oy_ = (y_deco(z_ct + 150.0) - K["deco_panel_t"]) if K.get("deco_panel_t") else yw(z_ct + 150.0)
     put("Kitchen_Outlet", "Розетка 120V + USB над столешницей (между стойкой монитора и торцом кухни)",
         Part.makeBox(70.0, 20.0, 115.0, V(ox_, oy_ - 20.0, z_ct + 120.0)), (0.95, 0.95, 0.95))
     fridge_x0 = x_div1 + fpad
@@ -706,7 +721,7 @@ def shower_kitchen(S):
                      sec1_in=sec1_in, sink_fit=sink_fit, sec2=(x_div1, kx1), fridge=(fx, fy, fz), fridge_title=K.get("fridge_title"),
                      fridge_front_behind=(y_f0 - (y_wall0 - Wp)), fridge_back_gap=(y_f1 - (y_f0 + fy)), counter=K["counter_h"],
                      seat_gap=3190.0 - kx1, flap=flap_summary),
-        gas=gas, checks=checks, aisle_sh=y_sf + y_at_z(half, 900.0),
+        gas=gas, checks=checks, aisle_sh=y_sf + min(y_at_z(half, 900.0), post_out_s[-ks]),
         headroom=(z_ceil - 12.0) - z_pan, z_ceil=z_ceil, floor_top=floor_top, rear_wall_z=z_rw0, plate_note=plate_note)
     # ── в контекст сборки S: то, что нужно следующим разделам ──
     S.put(locals(), "galley_summary rect_summary")

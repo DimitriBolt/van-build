@@ -363,6 +363,8 @@ def bank(S):
         y_r = y_i
         if BK.get("rail_to_legs", True) and pil_ is not None:
             y_r = min(y_i, pil_.Shape.BoundBox.YMin - U_["door_gap"] + U_["leg"])
+        if BK.get("cross_len"):                          # 2026-12-29 (Dimitri): поперечина 162 мм; ножки ящика встают вплотную к рейке
+            y_r = post_in - 2 * VW - BK["cross_len"]
         r_shift = y_i - y_r                              # на сколько рейка прохода ближе к проходу, чем грань батарей
         Lc = byl - 2 * VW + r_shift                      # длина поперечины лестницы
         pt = B["plate"][2]
@@ -445,7 +447,7 @@ def bank(S):
                  "подкладку %.0f мм (расчёт: на подушках арки прогиб 0.1 мм); назад — до D-стойки" % (xw1 - xw0, pad_real),
                  rw_, COL_VS)
         for nm, xc in (("P1", xr), ("Pf", xf)):
-            bk_box("BankRailBolt_%s" % nm, "Болт M8×60 с шайбами и гайкой: рейка у борта ↔ стойка кровати %s (гайка — со стороны "
+            bk_box("BankRailBolt_%s" % nm, "Болт M8×80 с шайбами и гайкой: рейка у борта ↔ стойка кровати %s (гайка — со стороны "
                    "прохода, в щели между рейками)" % nm,
                    (8.0, VW + (post_out - post_in) + 16.0, 8.0),
                    (xc - 4.0, ybase(ps, post_out + 8.0, VW + (post_out - post_in) + 16.0), z_l0 + zb_off - 4.0), COL_HW)
@@ -531,7 +533,10 @@ def bank(S):
         xp0_, xp1_ = min(xw0, xi0), (xw1 if BK.get("shelf_front", "wall") == "wall" else min(xw1, xi1))
         ply = Part.makeBox(xp1_ - xp0_, post_out - y_r, BK["shelf_th"],
                            App.Vector(xp0_, ybase(ps, post_out, post_out - y_r), z_l1))
-        for pn_ in ("BedPost_%s_rear" % ("nY" if ps < 0 else "pY"), "BedPost_%s_front" % ("nY" if ps < 0 else "pY")):
+        tg_ = "nY" if ps < 0 else "pY"
+        for pn_ in ("BedPost_%s_rear" % tg_, "BedPost_%s_rear_2" % tg_, "BedPost_%s_front" % tg_):
+            if doc.getObject(pn_) is None:
+                continue
             pb = doc.getObject(pn_).Shape.BoundBox
             ply = ply.cut(Part.makeBox(pb.XLength + 4, pb.YLength + 4, BK["shelf_th"] + 2,
                                        App.Vector(pb.XMin - 2, pb.YMin - 2, z_l1 - 1)))
@@ -541,7 +546,8 @@ def bank(S):
                 ply = ply.cut(dps_.translated(App.Vector(dxo, dyo, 0)))
         for xc_ in posts_x:                                  # выборка ⌀10×3 под головки винтов M5 (рейка ↔ стойки)
             ply = ply.cut(Part.makeCylinder(5.0, 3.0, App.Vector(xc_, ps * (y_r + VW / 2.0), z_l1)))
-        ply = Part.makeCompound([sl_ for sl_ in ply.Solids if sl_.Volume > 1e4]).Solids[0] if len(ply.Solids) > 1 else ply
+        # 2026-12-29: САМЫЙ БОЛЬШОЙ кусок (брался первый — 28.12 от полки в модели остался обрезок 60 мм у D-стойки)
+        ply = max(ply.Solids, key=lambda sl_: sl_.Volume) if len(ply.Solids) > 1 else ply
         add_shape(doc, "BankShelf", "Полка — фанера 1/2″ %.0f×%.0f поверх лестницы: батареи + полочка за B2 (до D-стойки) "
                   "+ полочка под бельё (до проёма сдвижной двери); вырезы под стойки кровати" % (
                       xp1_ - xp0_, post_out - y_r), ply, color=COL_PLY, transparency=10, group=bg)
@@ -581,7 +587,7 @@ def bank(S):
                ("винт M5×30 + T-гайка (рейка прохода ↔ ножки ящика, вплотную)", len(legs_x)),
                ("угловая скоба 20×28 под рейкой прохода у ножек ящика", len(legs_x)),
                ("винт M5×40 ISO 7380 сверху: рейка прохода → торец стойки P3f / передней", 2),
-               ("болт M8×60 + гайка + 2 шайбы (рейка↔стойка кровати)", 2),
+               ("болт M8×80 + гайка + 2 шайбы (рейка↔стойка кровати: полный профиль / две половинки)", 2),
                ("винт M5×8 + T-гайка (L-пластины, скобы): ~", 4 * 5 + len(legs_x) * 2),
                ("винт M5×10 в торец стойки P3f / передней + пластина снизу", 2)]
         # проверки
@@ -678,16 +684,18 @@ def bank(S):
                        "сдвижной двери), зачистить до металла", 10, (gx, ps * (gy - 6.0), gz), color=(0.1, 0.6, 0.1),
                        group=eg)
             # трассы кабелей (оси): вдоль борта
-            dw = lambda d_: ps * (arch_ywall - d_)          # |Y| по расстоянию от стены у пола
+            y_sk = y_at_z(half, 0.0)                         # обшивка по скану (выше пола); у пола стена ближе — arch_ywall
+            dw = lambda d_: ps * (y_sk - d_)                 # |Y| по расстоянию от обшивки
             zh = ft + EL["harness_h"]
             routes = {
                 "batteries": [(X0 + 20.0, dw(55.0), z_b1 + bz), (X0 + 20.0, dw(12.0), z_b1 + bz + 20.0),
                               (X0 + 20.0, dw(12.0), zh), (bx0 + 20.0, dw(12.0), zh)],
-                "alternator": [(slider_x0 + 25.0, dw(8.0), ft + 10.0), (xf + sw / 2.0 + 12.0, dw(8.0), ft + 10.0),
+                "alternator": [(slider_x0 + 25.0, ps * (arch_ywall - 8.0), ft + 10.0),
+                               (xf + sw / 2.0 + 12.0, ps * (arch_ywall - 8.0), ft + 10.0),
                                (xf + sw / 2.0 + 12.0, dw(8.0), bz1 - 40.0), (bx1 - 5.0, dw(8.0), bz1 - 40.0)],
                 "solar": [(dx1 + 60.0, dw(6.0), ft + 1650.0), (dx1 + 60.0, dw(6.0), bz0 + 25.0),
                           (bx0 + 10.0 + mw / 2.0, dw(6.0), bz0 + 25.0)],
-                "ground": [(bx1 - 5.0, dw(arch_ywall - (ybus - bw2 / 2.0)), z_s1 + bh / 2.0),
+                "ground": [(bx1 - 5.0, ps * (ybus - bw2 / 2.0), z_s1 + bh / 2.0),
                            (xf + sw / 2.0 + 12.0, dw(60.0), z_s1 + bh / 2.0), (gx, dw(10.0), gz)],
             }
             for nm, pts in routes.items():

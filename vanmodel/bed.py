@@ -41,11 +41,20 @@ def bed(S):
         z_deck_top = z_rail_top + B["deck_th"]
         z_deck_top_photo = floor_top + B["rail_top_h"] + B["deck_th"]   # брус 2×4 на стойках — не двигается
         yw_post = y_at_z(half, z_bolt)                 # стена (рёбра) на высоте болта
-        post_out_s = {sg_: yw_post - AP["wall_gap"]["pY" if sg_ > 0 else "nY"] for sg_ in (1, -1)}
-        post_in_s = {sg_: post_out_s[sg_] - sd for sg_ in (1, -1)}
+        by_ = AP.get("back_y") or {}                    # 2026-12-29: плоскость за стойками — замер (раньше — от скана)
+        post_out_s = {sg_: by_.get("pY" if sg_ > 0 else "nY", yw_post - AP["wall_gap"]["pY" if sg_ > 0 else "nY"])
+                      for sg_ in (1, -1)}
+        # глубина каждой стойки: половинный профиль, полный или две половинки одна на другой
+        prof_ = AP.get("profile") or {}
+        dep_ = {"half": sd, "full": AP.get("full_d", 41.3), "double": 2 * sd}
+        post_d = {(sg_, w_): dep_[prof_.get("%s_%s" % ("pY" if sg_ > 0 else "nY", w_), "half")]
+                  for sg_ in (1, -1) for w_ in ("rear", "front")}
+        # грань стоек борта в салон (по самой глубокой: к ней прижата прямая рейка)
+        post_in_s = {sg_: post_out_s[sg_] - max(post_d[(sg_, "rear")], post_d[(sg_, "front")]) for sg_ in (1, -1)}
         post_out = post_out_s[-1]                      # грань стойки к стене (|Y|) — пасс. борт
-        post_in = post_out - sd                        # грань стойки в салон
-        rail_in = min(post_in_s.values()) - sd         # грань продольной рейки в салон
+        post_in = post_in_s[-1]                        # грань стойки в салон — пасс. борт
+        rail_in_s = {sg_: post_in_s[sg_] - sd for sg_ in (1, -1)}   # грань продольной рейки в салон — каждый борт
+        rail_in = min(rail_in_s.values())
 
         def ybase(sgn, y_outer, depth):
             """Y-начало коробки толщиной depth, прижатой к |Y|=y_outer изнутри."""
@@ -68,13 +77,39 @@ def bed(S):
                         "Пластина под стойкой %s %s (~4×5″, шурупы в фанеру пола)" % (tag, xtag),
                         (px, py, pt), (x - px / 2.0, ybase(sgn, post_out, py), floor_top),
                         color=COL_STRUT, group=bed_g)
-                base = (x - sw / 2.0, ybase(sgn, post_out, sd), floor_top + pt)
+                kind = prof_.get("%s_%s" % (tag, xtag), "half")
+                d1 = post_d[(sgn, xtag)] if kind == "full" else sd       # глубина одного профиля
+                base = (x - sw / 2.0, ybase(sgn, post_out, d1), floor_top + pt)
                 strut("BedPost_%s_%s" % (tag, xtag),
-                      "Стойка %s %s X=%g, L=%g (болт в кузов на %.0f над полом)" % (
-                          tag, xtag, x, B["post_len"], B["body_bolt_h"]),
-                      (sw, sd, B["post_len"]), base, "стойка")
-                post_solids.append(Part.makeBox(sw + 6, sd + 6, B["post_len"],
-                                                App.Vector(base[0] - 3, base[1] - 3, base[2])))
+                      "Стойка %s %s X=%g, L=%g (болт в кузов на %.0f над полом)%s" % (
+                          tag, xtag, x, B["post_len"], B["body_bolt_h"],
+                          {"full": "; ПОЛНЫЙ профиль 1-5/8 × 1-5/8″", "double": "; половинный профиль, первая из двух (у борта)"
+                           }.get(kind, "; половинный профиль 1-5/8 × 13/16″")),
+                      (sw, d1, B["post_len"]), base, "стойка")
+                if kind == "double":                                    # вторая половинка — на спинке первой, овалами в салон
+                    strut("BedPost_%s_%s_2" % (tag, xtag),
+                          "Вторая половинка стойки %s %s — такой же половинный strut 1-5/8 × 13/16″, L=%g: на спинке первой, "
+                          "овалами в салон (овалы совместить); вместе 41.2 мм = как полный профиль передней стойки; стянуты "
+                          "насквозь болтом в кузов, болтом рейки M8×80 и двумя M8×60" % (tag, xtag, B["post_len"]),
+                          (sw, sd, B["post_len"]),
+                          (x - sw / 2.0, ybase(sgn, post_out - sd, sd), floor_top + pt), "стойка (2-я половинка)")
+                    STRUT_HOLE0["BedPost_%s_%s_2" % (tag, xtag)] = AP["hole0_z"] - B["plate"][2]
+                    for i_, k_ in enumerate(AP.get("clamp_ovals", ()), 1):
+                        zc_ = floor_top + AP["hole0_z"] + 50.8 * k_
+                        ya_ = post_out - 2 * sd                          # грань в салон (|Y|)
+                        V_ = App.Vector
+                        cl_ = Part.makeCylinder(4.0, 60.0, V_(x, sgn * ya_, zc_), V_(0, sgn, 0)).fuse(
+                            Part.makeCylinder(12.0, 1.6, V_(x, sgn * ya_, zc_), V_(0, -sgn, 0))).fuse(
+                            Part.makeCylinder(6.5, 5.3, V_(x, sgn * (ya_ - 1.6), zc_), V_(0, -sgn, 0))).fuse(
+                            Part.makeCylinder(12.0, 1.6, V_(x, sgn * post_out, zc_), V_(0, sgn, 0))).fuse(
+                            Part.makeCylinder(6.5, 8.0, V_(x, sgn * (post_out + 1.6), zc_), V_(0, sgn, 0)))
+                        add_shape(doc, "BedPostClamp_%s_%s_%d" % (tag, xtag, i_),
+                                  "Болт M8×60 (класс 8.8, оцинк.) + 2 широкие шайбы ⌀24 + гайка с нейлоном: стягивает две половинки "
+                                  "стойки %s %s насквозь, овал №%d снизу (считая с 1), Z=%.0f над полом" % (
+                                      tag, xtag, k_ + 1, zc_ - floor_top), cl_, color=COL_BOLT, group=bed_g)
+                d_all = post_d[(sgn, xtag)] + (10.0 if kind == "double" else 0.0)   # +10: щит при подъёме проходит мимо головки болта-стяжки
+                post_solids.append(Part.makeBox(sw + 6, d_all + 6, B["post_len"],
+                                                App.Vector(base[0] - 3, ybase(sgn, post_out + 3, d_all + 6), base[2])))
                 add_sphere(doc, "BedPostBodyBolt_%s_%s" % (tag, xtag),
                            "Болт стойки %s %s в заводское ребро, Z=%.0f (~30″ над полом)" % (tag, xtag, z_bolt),
                            9, (x, sgn * (post_out + AP["wall_gap"][tag] / 2.0), z_bolt),
@@ -93,6 +128,8 @@ def bed(S):
 
         # продольный размер щита: перед — в deck_front_gap позади передних стоек, зад — до задних дверей
         dx0 = (min(x_dp_s.values()) - DP["box_len"]) if B.get("deck_rear") == "doors" else max(xr_s.values()) - sw / 2.0
+        if B.get("deck_sheet"):                        # щит — из листа 1220 мм: длиннее быть не может (маркировка на кромке)
+            dx0 = max(dx0, min(xf_s.values()) - sw / 2.0 - (B.get("deck_front_gap") or 0.0) - B["deck_sheet"])
         if B.get("deck_front_gap") is not None:
             dx1 = min(xf_s.values()) - sw / 2.0 - B["deck_front_gap"]
         else:
@@ -103,14 +140,17 @@ def bed(S):
         cx0, cx1 = max(xr_s.values()) + sw / 2.0 + sd / 2.0, min(min(xf_s.values()) - sw / 2.0, dx1) - sd / 2.0
         for i in range(nC):
             cx = cx0 + (cx1 - cx0) * i / (nC - 1)
+            Lc_ = rail_in_s[1] + rail_in_s[-1]
             strut("BedCross_%d" % (i + 1),
-                  "Поперечина #%d X=%.0f (съёмная), L=%.0f" % (i + 1, cx, 2 * rail_in),
-                  (sd, 2 * rail_in, sw), (cx - sd / 2.0, -rail_in, z_rail_top - sw), "поперечина")
+                  "Поперечина #%d X=%.0f (съёмная), L=%.0f" % (i + 1, cx, Lc_),
+                  (sd, Lc_, sw), (cx - sd / 2.0, -rail_in_s[-1], z_rail_top - sw), "поперечина")
 
         # настил (MR-плита) с вырезами под стойки и D-стойки + матрас
-        dhw = y_at_z(half, z_rail_top) - 5.0
+        dhw = min(y_at_z(half, z_rail_top) - 5.0, min(post_out_s.values()) - 3.0)   # 2026-12-29: до плоскости панели за стойками
         deck = Part.makeBox(dx1 - dx0, 2 * dhw, B["deck_th"], App.Vector(dx0, -dhw, z_rail_top))
-        mat = Part.makeBox(dx1 - dx0, 2 * post_in, B["mattress_th"], App.Vector(dx0, -post_in, z_deck_top))
+        my_ = {sg_: post_in_s[sg_] - (10.0 if prof_.get("%s_rear" % ("pY" if sg_ > 0 else "nY")) == "double" else 0.0)
+               for sg_ in (1, -1)}                     # у двойной стойки — на 10 мм уже: головка болта-стяжки
+        mat = Part.makeBox(dx1 - dx0, my_[1] + my_[-1], B["mattress_th"], App.Vector(dx0, -my_[-1], z_deck_top))
         if B.get("deck_rear") == "doors":         # вырезы под D-стойки (грань стойки скошена назад к центру)
             y_dp_in = arch_ywall - DP["body_depth"]
             for sgn in (+1, -1):
@@ -135,7 +175,7 @@ def bed(S):
             ps = P["slider_side"]
             z_led = z_deck_top_photo + B["ledger_center_above_deck"]
             lx0, lx1 = xr + sw / 2.0, xf - sw / 2.0
-            yw_l = y_at_z(half, z_led)
+            yw_l = min(y_at_z(half, z_led), post_out_s[ps])           # перед панелью
             add_box(doc, "BedWallLedger2x4",
                     "Брус 2×4 по верху стеновой фанеры, центр Z=%.0f (~%.0f над настилом)" % (
                         z_led, B["ledger_center_above_deck"]),
@@ -143,7 +183,7 @@ def bed(S):
                     (lx0, ybase(ps, yw_l, B["ledger_w"]), z_led - B["ledger_h"] / 2.0),
                     color=COL_WOOD, group=bed_g)
             zp0, zp1 = z_deck_top, z_led - B["ledger_h"] / 2.0
-            yw_p = y_at_z(half, (zp0 + zp1) / 2.0)
+            yw_p = min(y_at_z(half, (zp0 + zp1) / 2.0), post_out_s[ps] + B["wall_panel_th"] + 0.2)   # панель — ЗА стойками
             add_box(doc, "BedWallPanel", "Стеновая фанера над настилом (%s)" % ("-Y" if ps < 0 else "+Y"),
                     (lx1 - lx0, B["wall_panel_th"], zp1 - zp0),
                     (lx0, ybase(ps, yw_p, B["wall_panel_th"]), zp0),
@@ -158,7 +198,7 @@ def bed(S):
             cutlist=cutlist)
 
     # ── в контекст сборки S: то, что нужно следующим разделам ──
-    S.put(locals(), "B bed_summary cutlist dx0 dx1 post_in post_in_s post_out post_out_s rail_in sd sw xf xr "
+    S.put(locals(), "B bed_summary cutlist dx0 dx1 post_in post_in_s post_out post_out_s rail_in rail_in_s sd sw xf xr "
                      "ybase z_bolt z_rail_top")
 
 
